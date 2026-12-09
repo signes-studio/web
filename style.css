@@ -460,34 +460,27 @@ dialog.sheet-dialog::backdrop {
 .zoom-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
   min-height: 32px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(21, 21, 20, 0.18);
-  background-color: rgba(250, 249, 245, 0.85);
-  color: var(--carbon-ink);
-  font-size: 12px;
+  padding: 4px 6px;
+  color: var(--muted-stone);
+  font-size: 11.5px;
   letter-spacing: var(--tracking-tight);
   touch-action: manipulation;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .zoom-toggle-btn:hover,
-.zoom-toggle-btn:focus-visible {
-  border-color: var(--carbon-ink);
-  background-color: var(--paper-mount);
-}
-
+.zoom-toggle-btn:focus-visible,
 .zoom-toggle-btn[aria-pressed="true"] {
-  background-color: var(--carbon-ink);
-  border-color: var(--carbon-ink);
-  color: var(--paper-mount);
+  color: var(--carbon-ink);
 }
 
 .zoom-icon {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
@@ -495,17 +488,22 @@ dialog.sheet-dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 32px;
-  min-height: 32px;
-  font-size: 12.5px;
+  width: 32px;
+  height: 32px;
   color: var(--muted-stone);
-  padding: 4px 8px;
+  padding: 0;
   transition: color 0.18s ease;
 }
 
 .modal-close-btn:hover,
 .modal-close-btn:focus-visible {
   color: var(--carbon-ink);
+}
+
+.close-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
 }
 
 .inspection-stage {
@@ -567,196 +565,194 @@ dialog.sheet-dialog::backdrop {
   transition: none;
 }
 
-/* --- Contact Gallery-Card Modal --- */
+/* --- Contact Modal (Bespoke Atelier Cotton Label) --- */
 .sheet-card {
-  width: min(calc(100vw - 32px), 520px);
+  position: relative;
+  width: min(calc(100vw - 32px), 472px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  background-color: var(--paper-mount);
-  color: var(--carbon-ink);
-  border: 1px solid rgba(21, 21, 20, 0.15);
-  padding: 24px;
-  box-shadow: 0 25px 50px -12px rgba(21, 21, 20, 0.25);
+  background: linear-gradient(166deg, #FAF8F2 0%, #F2EFE7 100%);
+  color: #1D1C19;
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(170, 162, 148, 0.48),
+    inset -1px 0 0 rgba(170, 162, 148, 0.32),
+    0 1px 2px rgba(28, 25, 20, 0.1),
+    0 16px 38px -14px rgba(28, 25, 20, 0.2),
+    0 38px 76px -28px rgba(28, 25, 20, 0.26);
 }
 
-.sheet-header {
+.sheet-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.sheet-frame {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  padding: 24px 22px 24px;
+}
+
+.sheet-top {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(21, 21, 20, 0.12);
-}
-
-.sheet-kicker {
-  margin: 0;
-  font-size: 10.5px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted-stone);
+  justify-content: flex-end;
+  margin: -14px -12px 12px 0;
 }
 
 .contact-bio {
-  margin-top: 22px;
-  font-size: 14.5px;
-  line-height: 1.62;
-  letter-spacing: var(--tracking-tight);
-  color: var(--carbon-ink);
+  margin-top: 0;
+  color: #1D1C19;
 }
 
 .contact-bio p {
   margin: 0;
+  font-family: var(--font-serif-italic);
+  font-style: normal;
+  font-size: 0.91rem;
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: -0.005em;
+  color: rgba(29, 28, 25, 0.88);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  text-wrap: pretty;
 }
 
 .contact-bio p + p {
-  margin-top: 12px;
-  font-size: 13.5px;
-  color: rgba(21, 21, 20, 0.82);
+  margin-top: 14px;
 }
 
 .contact-details {
   margin-top: 26px;
   padding-top: 22px;
-  border-top: 1px solid rgba(21, 21, 20, 0.1);
+  border-top: 1px solid rgba(28, 26, 23, 0.1);
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-size: 13px;
-}
-
-.contact-label {
-  display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted-stone);
-  margin-bottom: 6px;
 }
 
 .contact-email-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 11px;
 }
 
 .contact-primary-link {
-  font-weight: 500;
-  color: var(--carbon-ink);
+  font-family: var(--font-serif-italic);
+  font-style: normal;
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: -0.006em;
+  color: #1D1C19;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
   text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: opacity 0.18s ease;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(28, 26, 23, 0.24);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.22s ease, opacity 0.22s ease;
 }
 
 .contact-primary-link:hover,
 .contact-primary-link:focus-visible {
-  opacity: 0.72;
+  text-decoration-color: rgba(28, 26, 23, 0.85);
+  opacity: 0.86;
 }
 
 .copy-btn {
-  font-size: 11px;
-  padding: 2px 8px;
-  border: 1px solid rgba(21, 21, 20, 0.2);
-  color: var(--muted-stone);
-  transition: color 0.18s ease, border-color 0.18s ease;
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 2px 4px;
+  color: rgba(28, 26, 23, 0.42);
+  transition: color 0.18s ease;
 }
 
 .copy-btn:hover,
 .copy-btn:focus-visible {
-  color: var(--carbon-ink);
-  border-color: var(--carbon-ink);
+  color: #1D1C19;
 }
 
 .contact-secondary-row {
   margin-top: 6px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
 }
 
 .contact-phone-link {
-  color: var(--muted-stone);
-  font-size: 12.5px;
+  color: rgba(28, 26, 23, 0.54);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   transition: color 0.18s ease;
 }
 
 .contact-phone-link:hover,
 .contact-phone-link:focus-visible {
-  color: var(--carbon-ink);
-}
-
-.copy-feedback {
-  margin: 0;
-  font-size: 11px;
-  color: var(--muted-stone);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.copy-feedback.is-visible {
-  opacity: 1;
+  color: #1D1C19;
 }
 
 .contact-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .contact-col-text {
   margin: 0;
-  color: var(--carbon-ink);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: rgba(29, 28, 25, 0.84);
   line-height: 1.45;
+  letter-spacing: 0.005em;
 }
 
 .contact-col-sub {
   margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--muted-stone);
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 0.76rem;
+  color: rgba(29, 28, 25, 0.52);
 }
 
 .contact-channels {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
-  font-family: var(--font-serif-italic);
-  font-style: italic;
-  font-size: 14.5px;
-  color: rgba(21, 21, 20, 0.9);
-  line-height: 1.4;
-}
-
-.contact-channels a:hover,
-.contact-channels a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.contact-channels-sep {
-  color: var(--muted-stone);
-  font-style: normal;
-}
-
-.sheet-footer {
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(21, 21, 20, 0.1);
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  color: var(--muted-stone);
+  gap: 10px;
 }
 
-.sheet-footer-logo {
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: rgba(29, 28, 25, 0.56);
+  transition: color 0.18s ease, transform 0.22s var(--ease-sheet);
+}
+
+.social-icon-link:hover,
+.social-icon-link:focus-visible {
+  color: #1D1C19;
+  transform: translateY(-1px);
+}
+
+.social-icon {
   display: block;
-  height: 12px;
-  width: auto;
-  opacity: 0.65;
+  width: 15px;
+  height: 15px;
+}
+
+.social-icon-behance {
+  width: 17px;
+  height: 15px;
 }
 
 /* ==========================================================================
@@ -786,11 +782,36 @@ dialog.sheet-dialog::backdrop {
   }
 
   .sheet-card {
-    padding: 36px;
+    padding: 12px;
   }
 
-  .contact-bio {
-    font-size: 15px;
+  .sheet-frame {
+    padding: 34px 36px 32px;
+  }
+
+  .sheet-top {
+    margin: -22px -22px 16px 0;
+  }
+
+  .contact-bio p {
+    font-size: 0.94rem;
+    line-height: 1.66;
+  }
+
+  .contact-primary-link {
+    font-size: 1.06rem;
+  }
+
+  .contact-columns {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .contact-channels {
+    justify-content: flex-end;
+    margin-right: -6px;
   }
 }
 
@@ -826,8 +847,7 @@ dialog.sheet-dialog::backdrop {
   .zoom-toggle-btn,
   .inspection-img,
   .modal-close-btn,
-  .copy-btn,
-  .copy-feedback {
+  .copy-btn {
     transition: none;
   }
 

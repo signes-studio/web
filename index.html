@@ -273,16 +273,21 @@
     <div class="inspection-shell">
       <div class="inspection-controls">
         <button type="button" id="inspect-zoom-btn" class="zoom-toggle-btn" aria-pressed="false" aria-label="Zoom image">
-          <svg class="zoom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="zoom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
             <line id="zoom-icon-plus-v" x1="11" y1="8" x2="11" y2="14" />
             <line x1="8" y1="11" x2="14" y2="11" />
           </svg>
-          <span id="inspect-zoom-label" class="tabular-nums">zoom</span>
+          <span id="inspect-zoom-label" class="zoom-label tabular-nums" hidden></span>
         </button>
         <form method="dialog">
-          <button type="submit" id="inspect-close" class="modal-close-btn" autofocus>close [esc]</button>
+          <button type="submit" id="inspect-close" class="modal-close-btn" aria-label="Close" autofocus>
+            <svg class="close-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="3" x2="13" y2="13" />
+              <line x1="13" y1="3" x2="3" y2="13" />
+            </svg>
+          </button>
         </form>
       </div>
 
@@ -293,57 +298,72 @@
   </dialog>
 
   <!-- =========================================================================
-       CONTACT GALLERY-CARD MODAL
+       CONTACT MODAL
        ========================================================================= -->
-  <dialog id="contact-modal" class="gallery-dialog sheet-dialog" closedby="any" aria-labelledby="contact-title">
+  <dialog id="contact-modal" class="gallery-dialog sheet-dialog" closedby="any" aria-label="Contact">
     <div class="sheet-card">
-      <div class="sheet-header">
-        <h1 id="contact-title" class="sheet-kicker">Studio Sheet</h1>
-        <form method="dialog">
-          <button type="submit" class="modal-close-btn" autofocus>close [esc]</button>
-        </form>
-      </div>
-
-      <div class="contact-bio">
-        <p>SIGNES.STUDIO is a communication studio operating at the intersection of architecture, precise spatial 3D visualization, and brand narrative. Based in Valencia and working with architectural firms across the world.</p>
-        <p>In an era saturated with AI-generated visual noise and constant overstimulation, we believe the true differentiator is the human perspective. We cut through the clutter with intentionality and craft, ensuring that behind every image and space, there is a sensitivity that truly connects.</p>
-      </div>
-
-      <div class="contact-details">
-        <div>
-          <span class="contact-label">Commissions &amp; Inquiries</span>
-          <div class="contact-email-row">
-            <a href="mailto:office@signes.studio" class="contact-primary-link">office@signes.studio</a>
-            <button type="button" id="copy-email-btn" class="copy-btn">copy</button>
-          </div>
-          <div class="contact-secondary-row">
-            <a href="tel:+34614459144" class="contact-phone-link tabular-nums">+34 614 459 144</a>
-            <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite">Copied to clipboard</p>
-          </div>
+      <div class="sheet-frame">
+        <div class="sheet-top">
+          <form method="dialog">
+            <button type="submit" class="modal-close-btn" aria-label="Close" autofocus>
+              <svg class="close-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+                <line x1="3.5" y1="3.5" x2="12.5" y2="12.5" />
+                <line x1="12.5" y1="3.5" x2="3.5" y2="12.5" />
+              </svg>
+            </button>
+          </form>
         </div>
 
-        <div class="contact-columns">
+        <div class="contact-bio">
+          <p>SIGNES.STUDIO is a communication studio operating at the intersection of architecture, precise spatial 3D visualization, and brand narrative. Based in Valencia and working with architectural firms across the world.</p>
+          <p>In an era saturated with AI-generated visual noise and constant overstimulation, we believe the true differentiator is the human perspective. We cut through the clutter with intentionality and craft, ensuring that behind every image and space, there is a sensitivity that truly connects.</p>
+        </div>
+
+        <div class="contact-details">
           <div>
-            <span class="contact-label">Studio</span>
-            <p class="contact-col-text">Valencia, Spain</p>
-            <p class="contact-col-sub">Working worldwide</p>
+            <div class="contact-email-row">
+              <a href="mailto:office@signes.studio" class="contact-primary-link">office@signes.studio</a>
+              <button type="button" id="copy-email-btn" class="copy-btn">copy</button>
+            </div>
+            <div class="contact-secondary-row">
+              <a href="tel:+34614459144" class="contact-phone-link tabular-nums">+34 614 459 144</a>
+              <span id="copy-feedback" class="visually-hidden" role="status" aria-live="polite"></span>
+            </div>
           </div>
-          <div>
-            <span class="contact-label">Channels</span>
+
+          <div class="contact-columns">
+            <div>
+              <p class="contact-col-text">Valencia, Spain</p>
+              <p class="contact-col-sub">working worldwide</p>
+            </div>
             <div class="contact-channels">
-              <a href="https://linkedin.com/company/signes-studio" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <span class="contact-channels-sep" aria-hidden="true">·</span>
-              <a href="https://behance.net/signes-studio" target="_blank" rel="noopener noreferrer">Behance</a>
-              <span class="contact-channels-sep" aria-hidden="true">·</span>
-              <a href="https://instagram.com/bysignes.studio" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://linkedin.com/company/signes-studio" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" title="LinkedIn">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <line x1="8" y1="11" x2="8" y2="16" />
+                  <circle cx="8" cy="8" r="0.65" fill="currentColor" stroke="none" />
+                  <line x1="12" y1="16" x2="12" y2="11" />
+                  <path d="M12 13.2a2.4 2.4 0 0 1 4.6 0.8V16" />
+                </svg>
+              </a>
+              <a href="https://behance.net/signes-studio" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance" title="Behance">
+                <svg class="social-icon social-icon-behance" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7.5h4.6a2.15 2.15 0 0 1 0 4.3H3V7.5Z" />
+                  <path d="M3 11.8h5.1a2.35 2.35 0 0 1 0 4.7H3v-4.7Z" />
+                  <line x1="15.5" y1="8.2" x2="20.5" y2="8.2" />
+                  <path d="M14.5 13.8h7.2a3.6 3.6 0 1 0-1.1 2.45" />
+                </svg>
+              </a>
+              <a href="https://instagram.com/bysignes.studio" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram" title="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="0.75" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="sheet-footer">
-        <img src="img/logo-signes-horizontal.png" alt="signes.studio" class="sheet-footer-logo" width="300" height="53" loading="lazy" decoding="async">
-        <span>© All images by SIGNES.STUDIO</span>
       </div>
     </div>
   </dialog>
@@ -708,7 +728,8 @@
 
         if (zoomBtn && zoomLabel) {
           zoomBtn.setAttribute('aria-pressed', String(zoomed));
-          zoomLabel.textContent = zoomed ? `${zoomScale.toFixed(1).replace(/\.0$/, '')}×` : 'zoom';
+          zoomLabel.textContent = zoomed ? `${zoomScale.toFixed(1).replace(/\.0$/, '')}×` : '';
+          zoomLabel.hidden = !zoomed;
         }
         if (zoomIconPlusV) {
           zoomIconPlusV.style.display = zoomed ? 'none' : '';
