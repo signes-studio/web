@@ -1,569 +1,991 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <title>SIGNES.STUDIO — Review Portal</title>
-    
-    <!-- Vinculación del Favicon Oficial de la Marca -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    
-    <!-- Importación de la tipografía oficial para mantener consistencia de marca -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&family=Montserrat:wght@200;500&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Estética Unificada: SIGNES.STUDIO Warm Minimalism System */
-        :root {
-            --bg: #F4F4F4;        
-            --ink: #000000;       
-            --ink-muted: #777777; 
-            --line: #EAEAEA;
-            --sidebar-w: 260px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>SIGNES.STUDIO — Private Viewing Room</title>
 
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-        }
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-        body {
-            font-family: 'Manrope', sans-serif;
-            background-color: var(--bg);
-            color: var(--ink);
-            letter-spacing: 0.06em;
-            -webkit-font-smoothing: antialiased;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-        }
+  <!-- Editorial & Neo-Grotesk Typography (unified with signos.studio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 
-        /* DISEÑO DE CONTENEDORES PRINCIPALES (ESPEJO DE LA WEB MAIN) */
-        #canvas {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
-        
-        header { 
-          width: var(--sidebar-w);
-          height: 100%;
-    /* Relleno exacto de la web principal: 3.5rem (arriba/izquierda/abajo) y 0 a la derecha */
-          padding: 3.5rem 0 3.5rem 3.5rem; 
-          display: flex;
-         flex-direction: column;
-         justify-content: space-between; /* Distribuye el top y el bottom exactamente igual */
-         flex-shrink: 0;
-         border-right: 1px solid var(--line);
-         z-index: 100;
-        }
+  <style>
+    /* ==========================================================================
+       SIGNES.STUDIO — Private Viewing Room (Bespoke Fine-Art System)
+       ========================================================================== */
 
-        .header-top-group {
-          display: flex;
-         flex-direction: column;
-        }
+    :root {
+      --plaster-wall: #E5E3DD;
+      --paper-top: #FAF8F2;
+      --paper-bottom: #F2EFE7;
+      --frame-bg: #EAE8E1;
+      --carbon-ink: #1D1C19;
+      --muted-stone: #74726C;
+      --hairline: rgba(28, 26, 23, 0.1);
 
-    /* Ajuste fino del logo para calcar la tipografía y posición */
-        .logo {
-            display: block;
-        }
-        .logo img {
-            height: 46px;
-            width: auto;
-            display: block;
-        }
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
 
-    /* Tagline idéntico en tamaño y márgenes */
-        .tagline {
-            font-size: 8.5px;
-            color: var(--ink-muted);
-            margin-top: 0.4rem; /* Margen superior idéntico de 0.4rem */
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-           display: block;
-            white-space: nowrap; /* Evita saltos de línea indeseados */
-        }
+      --tracking-tight: -0.015em;
+      --ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        /* METADATOS DEL PROYECTO SELECCIONADO */
-        .project-info-block {
-            margin-top: 2.5rem;
-            padding-top: 1.2rem;
-            border-top: 1px solid var(--line);
-        }
-        .project-title { 
-            font-size: 14px; 
-            font-weight: 400; 
-            letter-spacing: 0.02em; 
-            margin-bottom: 4px; 
-            text-transform: uppercase; 
-        }
-        .client-name { 
-            font-size: 11px; 
-            color: var(--ink-muted); 
-            font-weight: 300; 
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* NAVEGACIÓN DINÁMICA DE REVISIONES */
-        .main-nav {
-            margin-top: 2rem;
-            padding-top: 1.2rem;
-            border-top: 1px solid var(--line);
-        }
-        .main-nav ul { 
-            list-style: none; 
-        }
-        .main-nav li { 
-            margin-bottom: 0.6rem; 
-            text-transform: uppercase; 
-            font-size: 11px; 
-            color: var(--ink-muted);
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
-        .main-nav li:hover, .main-nav li.active-link { 
-            color: var(--ink); 
-            font-weight: 500;
-        }
+    html,
+    body {
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--plaster-wall);
+    }
 
-        /* PARTE BAJA DE LA COLUMNA: COPYRIGHT E IDIOMAS (CALCADO DE LA MAIN PAGE) */
-        .header-bottom-group {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            padding-top: 2rem;
-        }
+    body {
+      background-image: radial-gradient(
+        ellipse 85% 70% at 50% 24%,
+        rgba(255, 253, 248, 0.36) 0%,
+        rgba(28, 25, 20, 0.03) 100%
+      );
+      color: var(--carbon-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        .header-copyright {
-            font-size: 10px;
-            color: var(--ink-muted);
-            letter-spacing: 0.06em;
-        }
+    /* Subtle mineral plaster texture on the gallery wall */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
 
-        /* Selector de idioma sutil con separador de puntos */
-        .lang-switch {
-            display: flex;
-            align-items: center;
-            font-size: 10px;
-            color: var(--ink-muted);
-            text-transform: uppercase;
-            gap: 0.4rem;
-        }
-        .lang-btn {
-            font-family: 'Manrope', sans-serif;
-            font-size: 10px;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-weight: 400;
-            transition: color 0.2s ease;
-            padding: 0;
-            letter-spacing: 0.06em;
-        }
-        .lang-btn:hover, .lang-btn.active { color: var(--ink); }
-        .lang-separator { color: var(--ink-muted); user-select: none; }
-        
-        /* LIENZO DERECHO DESLIZABLE (CANVAS) */
-        #pageWrapper {
-            flex-grow: 1;
-            height: 100%;
-            overflow-y: auto;
-            position: relative;
-        }
+    ::selection {
+      background-color: var(--carbon-ink);
+      color: var(--paper-top);
+    }
 
-        #app {
-            padding: 3.5rem 4rem;
-            width: 100%;
-            min-height: 100%;
-        }
-        
-        /* Secciones y Grid de Renders */
-        .fase-section { 
-            display: none; 
-            animation: fadeIn 0.3s ease forwards;
-        }
-        .fase-section.active-section {
-            display: block;
-        }
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        .fase-header {
-            border-bottom: 1px solid var(--line); 
-            padding-bottom: 12px; 
-            margin-bottom: 28px; 
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 16px;
-        }
-        .fase-title { 
-            font-size: 11px; 
-            font-weight: 500; 
-            text-transform: uppercase; 
-            letter-spacing: 0.08em; 
-            color: var(--ink-muted); 
-            margin: 0;
-        }
-        .download-all-btn {
-            font-family: 'Manrope', sans-serif;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--ink);
-            background: none;
-            border: 1px solid var(--line);
-            padding: 5px 12px;
-            border-radius: 0px;
-            cursor: pointer;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
-        .download-all-btn:hover:not(:disabled) { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-        .download-all-btn:disabled { opacity: 0.4; cursor: default; }
-        
-        .grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-            gap: 28px; 
-        }
-        
-        /* Tarjeta del Render estilo Galería */
-        .image-card { 
-            background: #ffffff; 
-            border: 1px solid var(--line); 
-            padding: 12px; 
-            position: relative;
-            cursor: zoom-in; 
-            transition: transform 0.25s ease, box-shadow 0.25s ease; 
-        }
-        .image-card:hover { 
-            transform: translateY(-2px); 
-            box-shadow: 0 6px 20px rgba(0,0,0,0.03); 
-        }
-        .image-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
-        .image-caption { 
-            font-size: 11px; 
-            color: var(--ink); 
-            margin-top: 12px; 
-            text-align: left; 
-            font-weight: 400; 
-            text-transform: uppercase; 
-        }
-        
-        /* Botón de descarga directa sobre la miniatura */
-        .thumb-download {
-            position: absolute;
-            top: 22px;
-            right: 22px;
-            background: rgba(244, 244, 244, 0.95);
-            border: 1px solid var(--line);
-            width: 34px;
-            height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--ink);
-            font-size: 14px;
-            opacity: 0;
-            transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
-            z-index: 10;
-        }
-        .image-card:hover .thumb-download { opacity: 1; }
-        .thumb-download:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    :focus-visible {
+      outline: 1.5px solid var(--carbon-ink);
+      outline-offset: 3px;
+    }
 
-        /* Visor Flotante / Lightbox Superpuesto */
-        .lightbox {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(244, 244, 244, 0.98);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .lightbox.active { opacity: 1; pointer-events: auto; }
-        
-        .lightbox-wrapper {
-            position: relative;
-            max-width: 85vw;
-            max-height: 75vh;
-            overflow: hidden;
-            cursor: zoom-in;
-        }
-        .lightbox img {
-            max-width: 100%;
-            max-height: 75vh;
-            display: block;
-            object-fit: contain;
-            transition: transform 0.15s ease-out;
-            transform-origin: center center;
-        }
-        .lightbox-wrapper.zoomed { cursor: zoom-out; }
-        .lightbox-wrapper.zoomed img { transform: scale(2); }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
 
-        .lightbox-close {
-            position: absolute;
-            top: 35px; right: 40px;
-            font-size: 32px; font-weight: 200;
-            cursor: pointer; color: var(--ink-muted);
-            background: none; border: none;
-            z-index: 1010;
-        }
-        .lightbox-close:hover { color: var(--ink); }
+    /* ==========================================================================
+       TOP GALLERY HEADER (mirrors index.html)
+       ========================================================================== */
 
-        .nav-btn {
-            position: absolute;
-            top: 50%; transform: translateY(-50%);
-            background: none; border: none;
-            font-size: 36px; font-weight: 100; color: var(--ink-muted);
-            cursor: pointer; padding: 20px; z-index: 1010;
-            transition: color 0.2s ease;
-        }
-        .nav-btn:hover { color: var(--ink); }
-        .nav-prev { left: 20px; }
-        .nav-next { right: 20px; }
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(229, 227, 221, 0.96) 0%,
+        rgba(229, 227, 221, 0.82) 72%,
+        rgba(229, 227, 221, 0) 100%
+      );
+    }
 
-        /* Barra Inferior del Visor */
-        .lightbox-actions {
-            position: absolute;
-            bottom: 40px; left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            background: #ffffff;
-            padding: 12px 28px;
-            border: 1px solid var(--line);
-            border-radius: 0px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
-            z-index: 1010;
-        }
-        .lightbox-caption { font-size: 11px; font-weight: 400; color: var(--ink); text-transform: uppercase; }
-        .lightbox-download {
-            font-family: 'Manrope', sans-serif;
-            color: var(--ink);
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 500;
-            border-left: 1px solid var(--line);
-            padding-left: 18px;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-        .lightbox-download:hover { opacity: 0.5; }
+    .header-inner {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 20px 20px 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-        .security-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: calc(100vh - 7rem);
-            width: 100%;
-        }
-        #turnstile-widget { margin-top: 24px; }
+    .brand-group {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+    }
 
-        /* AVISO LEGAL UBICADO EN LA PARTE INFERIOR DEL ÁREA DE RENDERS */
-        footer {
-            margin-top: 100px;
-            border-top: 1px solid var(--line);
-            padding-top: 30px;
-            text-align: left;
-        }
-        .legal-notice {
-            max-width: 680px;
-            font-size: 10px;
-            line-height: 1.6;
-            color: var(--ink-muted);
-            font-weight: 300;
-            letter-spacing: 0.02em;
-        }
+    .brand-heading {
+      margin: 0;
+      font-size: 2em;
+      line-height: 1;
+    }
 
-        .status-msg { text-align: center; font-weight: 300; color: var(--ink-muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand-home {
+      display: inline-block;
+      color: var(--carbon-ink);
+    }
 
-        /* AJUSTES RESPONSIVOS */
-        @media (max-width: 860px) {
-            body { overflow-y: auto; height: auto; }
-            #canvas { flex-direction: column; }
-            header { width: 100%; height: auto; padding: 2.5rem 1.5rem 1.5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--line); }
-            .project-info-block { margin-top: 1.5rem; padding-top: 1rem; }
-            .main-nav { margin-top: 1.5rem; padding-top: 1rem; }
-            .main-nav ul { display: flex; flex-wrap: wrap; gap: 1rem; }
-            .main-nav li { margin-bottom: 0; }
-            .header-bottom-group { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); flex-direction: row; justify-content: space-between; align-items: center; }
-            #pageWrapper { height: auto; }
-            #app { padding: 2rem 1.5rem; }
-            footer { margin-top: 60px; }
-            .fase-header { flex-direction: column; gap: 12px; align-items: flex-start; }
-            .lightbox img { max-width: 95vw; max-height: 65vh; }
-            .lightbox-actions { width: 90%; justify-content: space-between; padding: 12px 16px; bottom: 20px; }
-            .nav-btn { font-size: 28px; padding: 10px; }
-            .nav-prev { left: 5px; }
-            .nav-next { right: 5px; }
-        }
-    </style>
-    <!-- Script Oficial de Cloudflare Turnstile -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    .brand-wordmark {
+      display: block;
+      height: 18px;
+      width: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .brand-tagline {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--muted-stone);
+      letter-spacing: var(--tracking-tight);
+      line-height: 1;
+    }
+
+    /* Subtle Language Switch */
+    #lang-wrapper {
+      pointer-events: auto;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: var(--muted-stone);
+    }
+
+    .lang-btn {
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: rgba(29, 28, 25, 0.46);
+      padding: 4px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn:focus-visible,
+    .lang-btn.active {
+      color: var(--carbon-ink);
+    }
+
+    .lang-separator {
+      color: rgba(29, 28, 25, 0.24);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       MAIN VIEWING ROOM CANVAS
+       ========================================================================== */
+
+    #pageWrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .viewing-container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 96px 20px 64px;
+    }
+
+    /* Project Editorial Header */
+    .review-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.014em;
+      color: var(--carbon-ink);
+    }
+
+    .client-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(29, 28, 25, 0.62);
+      line-height: 1.35;
+    }
+
+    /* Phase Navigation & Download-All Hairline Toolbar */
+    .review-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding-bottom: 14px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+    }
+
+    .main-nav li {
+      position: relative;
+      font-size: 0.8rem;
+      letter-spacing: -0.005em;
+      color: rgba(29, 28, 25, 0.48);
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .main-nav li:hover,
+    .main-nav li.active-link {
+      color: var(--carbon-ink);
+    }
+
+    .main-nav li.active-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -15px;
+      height: 1px;
+      background-color: var(--carbon-ink);
+    }
+
+    .download-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      letter-spacing: -0.005em;
+      color: rgba(29, 28, 25, 0.72);
+      padding: 5px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .download-all-btn:hover:not(:disabled),
+    .download-all-btn:focus-visible:not(:disabled) {
+      color: var(--carbon-ink);
+    }
+
+    .download-all-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .download-icon {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PHASE SECTIONS & FINE-ART COTTON SHEET GRID
+       ========================================================================== */
+
+    .fase-section {
+      display: none;
+      animation: fadeIn 0.32s var(--ease-sheet) forwards;
+    }
+
+    .fase-section.active-section {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    /* Hahnemühle Cotton-Rag Fine-Art Sheet */
+    .image-card {
+      --card-margin: 16px;
+      --card-bottom: 36px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(168deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      padding: var(--card-margin) var(--card-margin) var(--card-bottom) var(--card-margin);
+      cursor: zoom-in;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 1px 0 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(176, 169, 156, 0.42),
+        inset -1px 0 0 rgba(176, 169, 156, 0.28),
+        0 1px 2px rgba(28, 25, 20, 0.08),
+        0 10px 24px -12px rgba(28, 25, 20, 0.14),
+        0 26px 52px -24px rgba(28, 25, 20, 0.16);
+      transition:
+        transform 0.45s var(--ease-sheet),
+        box-shadow 0.45s var(--ease-sheet);
+    }
+
+    /* Cotton fiber grain on the paper mount (behind the photograph) */
+    .image-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .image-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(176, 169, 156, 0.45),
+        inset -1px 0 0 rgba(176, 169, 156, 0.3),
+        0 2px 4px rgba(28, 25, 20, 0.1),
+        0 16px 34px -14px rgba(28, 25, 20, 0.18),
+        0 34px 64px -26px rgba(28, 25, 20, 0.22);
+    }
+
+    .image-card-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--frame-bg);
+      box-shadow: 0 0 0 1px rgba(28, 25, 20, 0.06);
+    }
+
+    .image-card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Fine-Art Print Colophon inside bottom margin */
+    .image-card-footer {
+      position: absolute;
+      bottom: 0;
+      left: var(--card-margin);
+      right: var(--card-margin);
+      height: var(--card-bottom);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .image-caption {
+      min-width: 0;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(29, 28, 25, 0.8);
+      letter-spacing: -0.005em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-download {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      margin-right: -6px;
+      color: rgba(29, 28, 25, 0.42);
+      transition: color 0.18s ease, transform 0.2s var(--ease-sheet);
+    }
+
+    .image-card:hover .thumb-download {
+      color: rgba(29, 28, 25, 0.72);
+    }
+
+    .thumb-download:hover,
+    .thumb-download:focus-visible {
+      color: var(--carbon-ink);
+      transform: translateY(1px);
+    }
+
+    /* ==========================================================================
+       SECURITY / STATUS BESPOKE COTTON CARD
+       ========================================================================== */
+
+    .security-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100dvh - 180px);
+      width: 100%;
+      padding: 20px 0;
+    }
+
+    .security-card {
+      position: relative;
+      width: min(calc(100vw - 40px), 440px);
+      background: linear-gradient(166deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      padding: 10px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        inset 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(170, 162, 148, 0.48),
+        inset -1px 0 0 rgba(170, 162, 148, 0.32),
+        0 1px 2px rgba(28, 25, 20, 0.1),
+        0 16px 38px -14px rgba(28, 25, 20, 0.18),
+        0 38px 76px -28px rgba(28, 25, 20, 0.22);
+    }
+
+    .security-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.075;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .security-frame {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(28, 26, 23, 0.12);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .status-msg {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(29, 28, 25, 0.84);
+      text-wrap: pretty;
+    }
+
+    #turnstile-widget {
+      margin-top: 22px;
+      min-height: 65px;
+    }
+
+    /* ==========================================================================
+       EXHIBITION LIGHTBOX VIEWER
+       ========================================================================== */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(229, 227, 221, 0.96);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 20px 88px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-sheet);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-stone);
+      z-index: 1010;
+      transition: color 0.18s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible {
+      color: var(--carbon-ink);
+    }
+
+    .lightbox-close svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(29, 28, 25, 0.45);
+      z-index: 1010;
+      transition: color 0.2s ease, transform 0.22s var(--ease-sheet);
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      color: var(--carbon-ink);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .nav-prev { left: 16px; }
+    .nav-next { right: 16px; }
+
+    .lightbox-wrapper {
+      position: relative;
+      max-width: min(86vw, 1320px);
+      max-height: 76dvh;
+      overflow: hidden;
+      cursor: zoom-in;
+      background-color: var(--frame-bg);
+      box-shadow:
+        0 0 0 1px rgba(28, 25, 20, 0.08),
+        0 24px 60px -18px rgba(28, 25, 20, 0.24);
+    }
+
+    .lightbox img {
+      max-width: min(86vw, 1320px);
+      max-height: 76dvh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      transition: transform 0.16s ease-out;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-wrapper.zoomed { cursor: zoom-out; }
+    .lightbox-wrapper.zoomed img { transform: scale(2); }
+
+    /* Cotton-Paper Action Strip at Bottom of Lightbox */
+    .lightbox-actions {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 32px);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(168deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      padding: 10px 22px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(28, 26, 23, 0.1),
+        0 14px 32px -14px rgba(28, 25, 20, 0.2);
+      z-index: 1010;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: var(--carbon-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-download {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      letter-spacing: -0.005em;
+      color: rgba(29, 28, 25, 0.76);
+      border-left: 1px solid var(--hairline);
+      padding-left: 18px;
+      transition: color 0.18s ease;
+    }
+
+    .lightbox-download:hover,
+    .lightbox-download:focus-visible {
+      color: var(--carbon-ink);
+    }
+
+    /* ==========================================================================
+       CONFIDENTIALITY FOOTER
+       ========================================================================== */
+
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .legal-notice {
+      max-width: 620px;
+      font-size: 0.7rem;
+      line-height: 1.68;
+      color: rgba(29, 28, 25, 0.54);
+      letter-spacing: -0.004em;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE REFINEMENTS
+       ========================================================================== */
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 28px 36px 12px;
+      }
+
+      .brand-wordmark {
+        height: 21px;
+      }
+
+      .brand-tagline {
+        font-size: 12px;
+      }
+
+      .viewing-container {
+        padding: 118px 36px 80px;
+      }
+
+      .review-heading {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+
+      .project-title {
+        font-size: 1.8rem;
+      }
+
+      .client-name {
+        font-size: 1.08rem;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 32px;
+      }
+
+      .image-card {
+        --card-margin: 20px;
+        --card-bottom: 42px;
+      }
+
+      .security-card {
+        padding: 12px;
+      }
+
+      .security-frame {
+        padding: 42px 36px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 38px;
+      }
+
+      .image-card {
+        --card-margin: 22px;
+        --card-bottom: 44px;
+      }
+
+      .nav-prev { left: 28px; }
+      .nav-next { right: 28px; }
+      .lightbox-close { top: 28px; right: 34px; }
+    }
+
+    @media (max-width: 639px) {
+      .main-nav li.active-link::after {
+        bottom: -2px;
+      }
+
+      .nav-prev { left: 4px; }
+      .nav-next { right: 4px; }
+
+      .lightbox-wrapper,
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 68dvh;
+      }
+
+      .lightbox-actions {
+        width: calc(100vw - 32px);
+        justify-content: space-between;
+        padding: 10px 16px;
+        bottom: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-card,
+      .fase-section,
+      .lightbox,
+      .lightbox img,
+      .thumb-download,
+      .nav-btn,
+      .download-all-btn {
+        transition: none;
+        animation: none;
+      }
+
+      .image-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
-<div id="canvas">
-    <header id="header">
-        <div class="header-top-group">
-            <div class="logo">
-                <img src="/img/logo-signes-stacked.png" alt="signes.studio" width="262" height="150" decoding="async">
-            </div>
-            <span class="tagline">Visual Research for Architecture</span>
-            
-            <!-- 1. Nombre del Proyecto y Cliente -->
-            <div id="project-meta-wrapper"></div>
-            
-            <!-- 2. Categorías de navegación interactiva de revisiones -->
-            <nav id="reviewNavigation" class="main-nav">
-                <ul id="fases-menu"></ul>
-            </nav>
+  <header id="header" class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-heading">
+          <span class="brand-home">
+            <img src="/img/logo-signes-horizontal.png" alt="signes.studio" class="brand-wordmark" width="300" height="53" decoding="async">
+          </span>
         </div>
-        
-        <!-- 3. Columna izquierda baja fijada al fondo: Copyright e Idioma Inline -->
-        <div class="header-bottom-group">
-            <p class="header-copyright">© All images by SIGNES.STUDIO</p>
-            <div id="lang-wrapper"></div>
-        </div>
-    </header>
-
-    <div id="pageWrapper" role="main">
-        <div id="app">
-            <!-- Estado Inicial: Verificación de Seguridad Invisible -->
-            <div class="security-wrapper" id="security-layer">
-                <div class="status-msg" id="sec-msg">Verifying secure connection...</div>
-                <div id="turnstile-widget" class="cf-turnstile" data-sitekey="0x4AAAAAADzPcFSUMS9BwYBI" data-callback="onTurnstileSuccess"></div>
-            </div>
-        </div>
+        <p class="brand-tagline">visual research for architecture</p>
+      </div>
+      <div id="lang-wrapper"></div>
     </div>
-</div>
+  </header>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="forceCloseLightbox()">&times;</button>
-    
-    <button class="nav-btn nav-prev" onclick="navigateImage(-1, event)">&#8249;</button>
-    <button class="nav-btn nav-next" onclick="navigateImage(1, event)">&#8250;</button>
-    
+  <main id="pageWrapper">
+    <div class="viewing-container">
+      <div id="project-meta-wrapper"></div>
+
+      <div id="app">
+        <!-- Initial Security Verification State -->
+        <div class="security-wrapper" id="security-layer">
+          <div class="security-card">
+            <div class="security-frame">
+              <div class="status-msg" id="sec-msg">Verifying secure connection…</div>
+              <div id="turnstile-widget" class="cf-turnstile" data-sitekey="0x4AAAAAADzPcFSUMS9BwYBI" data-callback="onTurnstileSuccess"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Close">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+        <line x1="3.5" y1="3.5" x2="12.5" y2="12.5" />
+        <line x1="12.5" y1="3.5" x2="3.5" y2="12.5" />
+      </svg>
+    </button>
+
+    <button type="button" class="nav-btn nav-prev" onclick="navigateImage(-1, event)" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button type="button" class="nav-btn nav-next" onclick="navigateImage(1, event)" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
     <div class="lightbox-wrapper" id="lightboxWrapper" onclick="toggleZoom(event)" onmousemove="panZoom(event)">
-        <img id="lightboxImg" src="" alt="Amplified view">
+      <img id="lightboxImg" src="" alt="Amplified view">
     </div>
-    
-    <div class="lightbox-actions">
-        <span class="lightbox-caption" id="lightboxCaption"></span>
-        <a class="lightbox-download" id="lightboxDownload" href="#" onclick="forceDownload(this.href, this.getAttribute('download'), event)"></a>
-    </div>
-</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script>
+    <div class="lightbox-actions">
+      <span class="lightbox-caption" id="lightboxCaption"></span>
+      <a class="lightbox-download" id="lightboxDownload" href="#" onclick="forceDownload(this.href, this.getAttribute('download'), event)">
+        <svg class="download-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 2.5v8.5" />
+          <path d="M4.75 7.75 8 11l3.25-3.25" />
+          <line x1="3" y1="13.5" x2="13" y2="13.5" />
+        </svg>
+        <span id="lightboxDownloadLabel"></span>
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
     const BUCKET_URL = "https://share.signes.studio";
 
+    const DOWNLOAD_ICON_SVG = `
+      <svg class="download-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 2.5v8.5" />
+        <path d="M4.75 7.75 8 11l3.25-3.25" />
+        <line x1="3" y1="13.5" x2="13" y2="13.5" />
+      </svg>
+    `;
+
     const STRINGS = {
-        en: {
-            htmlLang: 'en',
-            pageTitle: 'SIGNES.STUDIO — Review Portal',
-            opening: 'Opening confidential review space...',
-            verifying: 'Verifying secure connection...',
-            invalidLink: 'Error 404: Invalid link.',
-            accessDenied: 'Access denied or project ID does not exist in the vault.',
-            noImages: 'No images found in this space.',
-            amplifiedView: 'Amplified view',
-            downloadImage: 'Download Image ↓',
-            downloadRender: 'Download render',
-            downloadAll: 'Download All',
-            preparingZip: 'Preparing…',
-            zipProgress: (n, total) => `Downloading ${n}/${total}…`,
-            zipError: 'Some images failed to download. Please try again.',
-            legalNotice: 'Confidentiality Notice: Access to this link and the contained graphic material is strictly private and exclusive to the client. Its distribution or leakage to third parties is entirely prohibited. To optimize performance and ensure project privacy, all information within this space will be permanently deleted 15 days after project closure and final delivery.',
-            fases: {
-                rev1: '01. First Draft',
-                rev2: '02. Second Draft',
-                rev3: '03. Third Draft',
-                signes: 'Final Delivery'
-            }
-        },
-        es: {
-            htmlLang: 'es',
-            pageTitle: 'SIGNES.STUDIO — Portal de Revisión',
-            opening: 'Abriendo espacio de revisión confidencial...',
-            verifying: 'Verificando conexión segura...',
-            invalidLink: 'Error 404: Enlace no válido.',
-            accessDenied: 'Acceso denegado o el ID del proyecto no existe en el búnker de archivos.',
-            noImages: 'No se han encontrado imágenes en este espacio.',
-            amplifiedView: 'Vista ampliada',
-            downloadImage: 'Descargar Imagen ↓',
-            downloadRender: 'Descargar render',
-            downloadAll: 'Descargar Todo',
-            preparingZip: 'Preparando…',
-            zipProgress: (n, total) => `Descargando ${n}/${total}…`,
-            zipError: 'Algunas imágenes no se han podido descargar. Inténtalo de nuevo.',
-            legalNotice: 'Aviso de confidencialidad: El acceso a este enlace y a la documentación gráfica contenida es estrictamente privado y exclusivo para el cliente. Queda totalmente prohibida su distribución o filtración a terceros. Con el fin de optimizar el rendimiento y garantizar la privacidad del encargo, toda la información de este espacio será eliminada permanentemente transcurridos 15 dias desde el cierre y entrega del proyecto.',
-            fases: {
-                rev1: '01. Primera Revisión',
-                rev2: '02. Segunda Revisión',
-                rev3: '03. Tercera Revisión',
-                signes: 'Entrega Final'
-            }
-        },
-        ca: {
-            htmlLang: 'ca',
-            pageTitle: 'SIGNES.STUDIO — Portal de Revisió',
-            opening: 'Obrint espai de revisió confidencial...',
-            verifying: 'Verificant connexió segura...',
-            invalidLink: 'Error 404: Enllaç no vàlid.',
-            accessDenied: "Accés denegat o l'ID del projecte no existeix al búnquer d'arxius.",
-            noImages: "No s'han trobat imatges en aquest espai.",
-            amplifiedView: 'Vista ampliada',
-            downloadImage: 'Descarregar Imatge ↓',
-            downloadRender: 'Descarregar render',
-            downloadAll: 'Descarregar Tot',
-            preparingZip: 'Preparant…',
-            zipProgress: (n, total) => `Descarregant ${n}/${total}…`,
-            zipError: 'Some images failed to download. Please try again.',
-            legalNotice: "Avís de confidencialitat: L'accés a aquest enllaç i a la documentació gràfica continguda és estrictament privat i exclusiu per al client. Queda toalment prohibida la seua distribució o filtració a tercers. Amb la finalitat d'optimitzar el rendiment i garantir la privacitat de l'encàrrec, toda la informació d'aquest espai serà eliminada permanentment transcorreguts 15 dies des del tancament i lliurament del projecte.",
-            fases: {
-                rev1: '01. Primera Revisió',
-                rev2: '02. Segona Revisió',
-                rev3: '03. Tercera Revisió',
-                signes: 'Lliurament Final'
-            }
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'SIGNES.STUDIO — Private Viewing Room',
+        opening: 'Opening confidential review space…',
+        verifying: 'Verifying secure connection…',
+        invalidLink: 'Invalid link.',
+        accessDenied: 'Access denied or project ID does not exist.',
+        noImages: 'No images found in this space.',
+        amplifiedView: 'Amplified view',
+        downloadImage: 'Download',
+        downloadRender: 'Download image',
+        downloadAll: 'Download all',
+        preparingZip: 'Preparing…',
+        zipProgress: (n, total) => `Downloading ${n}/${total}…`,
+        zipError: 'Some images failed to download. Please try again.',
+        legalNotice: 'Confidentiality notice: Access to this link and its graphic material is strictly private and exclusive to the client. Distribution or sharing with third parties is prohibited. To preserve project privacy, all files within this space are permanently deleted 15 days after final delivery.',
+        fases: {
+          rev1: '01. First Draft',
+          rev2: '02. Second Draft',
+          rev3: '03. Third Draft',
+          signes: 'Final Delivery'
         }
+      },
+      es: {
+        htmlLang: 'es',
+        pageTitle: 'SIGNES.STUDIO — Sala de Revisión',
+        opening: 'Abriendo espacio de revisión confidencial…',
+        verifying: 'Verificando conexión segura…',
+        invalidLink: 'Enlace no válido.',
+        accessDenied: 'Acceso denegado o el proyecto no existe.',
+        noImages: 'No se han encontrado imágenes en este espacio.',
+        amplifiedView: 'Vista ampliada',
+        downloadImage: 'Descargar',
+        downloadRender: 'Descargar imagen',
+        downloadAll: 'Descargar todo',
+        preparingZip: 'Preparando…',
+        zipProgress: (n, total) => `Descargando ${n}/${total}…`,
+        zipError: 'Algunas imágenes no se han podido descargar. Inténtalo de nuevo.',
+        legalNotice: 'Aviso de confidencialidad: El acceso a este enlace y a la documentación gráfica contenida es estrictamente privado y exclusivo para el cliente. Queda prohibida su distribución o difusión a terceros. Para garantizar la privacidad del encargo, toda la información de este espacio se elimina permanentemente transcurridos 15 días desde la entrega final.',
+        fases: {
+          rev1: '01. Primera Revisión',
+          rev2: '02. Segunda Revisión',
+          rev3: '03. Tercera Revisión',
+          signes: 'Entrega Final'
+        }
+      },
+      ca: {
+        htmlLang: 'ca',
+        pageTitle: 'SIGNES.STUDIO — Sala de Revisió',
+        opening: 'Obrint espai de revisió confidencial…',
+        verifying: 'Verificant connexió segura…',
+        invalidLink: 'Enllaç no vàlid.',
+        accessDenied: "Accés denegat o el projecte no existeix.",
+        noImages: "No s'han trobat imatges en aquest espai.",
+        amplifiedView: 'Vista ampliada',
+        downloadImage: 'Descarregar',
+        downloadRender: 'Descarregar imatge',
+        downloadAll: 'Descarregar tot',
+        preparingZip: 'Preparant…',
+        zipProgress: (n, total) => `Descarregant ${n}/${total}…`,
+        zipError: "Algunes imatges no s'han pogut descarregar. Torna-ho a intentar.",
+        legalNotice: "Avís de confidencialitat: L'accés a aquest enllaç i a la documentació gràfica continguda és estrictament privat i exclusiu per al client. Queda prohibida la seua distribució o difusió a tercers. Per garantir la privacitat de l'encàrrec, tota la informació d'aquest espai s'elimina permanentment transcorreguts 15 dies des del lliurament final.",
+        fases: {
+          rev1: '01. Primera Revisió',
+          rev2: '02. Segona Revisió',
+          rev3: '03. Tercera Revisió',
+          signes: 'Lliurament Final'
+        }
+      }
     };
 
     function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderStatusCard(message) {
+      return `
+        <div class="security-wrapper">
+          <div class="security-card">
+            <div class="security-frame">
+              <div class="status-msg">${escapeHtml(message)}</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     const SUPPORTED_LANGS = Object.keys(STRINGS);
@@ -574,13 +996,13 @@
     const appContainer = document.getElementById('app');
 
     function detectLang() {
-        const urlLang = urlParams.get('lang');
-        if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
-        const saved = localStorage.getItem('signes_lang');
-        if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
-        const browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
-        if (SUPPORTED_LANGS.includes(browserLang)) return browserLang;
-        return DEFAULT_LANG;
+      const urlLang = urlParams.get('lang');
+      if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
+      const saved = localStorage.getItem('signes_lang');
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      const browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
+      if (SUPPORTED_LANGS.includes(browserLang)) return browserLang;
+      return DEFAULT_LANG;
     }
 
     let currentLang = detectLang();
@@ -590,170 +1012,195 @@
     let dataStructure = { rev1: [], rev2: [], rev3: [], signes: [] };
     let globalActiveImages = [];
     let currentImageIndex = 0;
-
-    document.getElementById('sec-msg').innerText = T.verifying;
-    document.title = T.pageTitle;
-
-    function onTurnstileSuccess(token) {
-        if (!projectId) {
-            appContainer.innerHTML = `<div class="status-msg">${T.invalidLink}</div>`;
-            return;
-        }
-        document.getElementById('sec-msg').innerText = T.opening;
-        fetchManifest();
-    }
-
-    function fetchManifest() {
-        const cacheBuster = new Date().getTime();
-        fetch(`${BUCKET_URL}/${projectId}/manifest.json?nocache=${cacheBuster}`, {
-            method: 'GET',
-            mode: 'cors',
-            credentials: 'omit',
-            cache: 'no-store'
-        })
-            .then(response => {
-                if (!response.ok) throw new Error();
-                return response.json();
-            })
-            .then(data => {
-                manifestData = data;
-                manifestVersion = data.version || cacheBuster;
-                buildGallery(data);
-                applyStaticStrings();
-            })
-            .catch(() => {
-                appContainer.innerHTML = `<div class="status-msg">${T.accessDenied}</div>`;
-            });
-    }
+    let activeFaseKey = null;
 
     function applyStaticStrings() {
-        document.documentElement.lang = T.htmlLang;
-        document.title = T.pageTitle;
-        const lbImg = document.getElementById('lightboxImg');
-        if(lbImg) lbImg.alt = T.amplifiedView;
-        const lbDown = document.getElementById('lightboxDownload');
-        if(lbDown) lbDown.innerText = T.downloadImage;
-    }
-
-    function switchLang(lang) {
-        if (lang === currentLang) return;
-        currentLang = lang;
-        T = STRINGS[currentLang];
-        localStorage.setItem('signes_lang', lang);
-        applyStaticStrings();
-
-        if (manifestData) {
-            buildGallery(manifestData);
-        } else if (!projectId) {
-            appContainer.innerHTML = `<div class="status-msg">${T.invalidLink}</div>`;
-        }
+      document.documentElement.lang = T.htmlLang;
+      document.title = T.pageTitle;
+      const secMsg = document.getElementById('sec-msg');
+      if (secMsg) secMsg.innerText = T.verifying;
+      const lbImg = document.getElementById('lightboxImg');
+      if (lbImg) lbImg.alt = T.amplifiedView;
+      const lbLabel = document.getElementById('lightboxDownloadLabel');
+      if (lbLabel) lbLabel.innerText = T.downloadImage;
     }
 
     function renderLangSwitch() {
-        document.getElementById('lang-wrapper').innerHTML = `
-            <div class="lang-switch">
-                ${SUPPORTED_LANGS.map((l, index) => `
-                    <button class="lang-btn ${l === currentLang ? 'active' : ''}" onclick="switchLang('${l}')">${l}</button>${index < SUPPORTED_LANGS.length - 1 ? '<span class="lang-separator">·</span>' : ''}
-                `).join('')}
-            </div>
-        `;
+      document.getElementById('lang-wrapper').innerHTML = `
+        <div class="lang-switch" role="group" aria-label="Language">
+          ${SUPPORTED_LANGS.map((l, index) => `
+            <button type="button" class="lang-btn ${l === currentLang ? 'active' : ''}" onclick="switchLang('${l}')">${l}</button>${index < SUPPORTED_LANGS.length - 1 ? '<span class="lang-separator" aria-hidden="true">·</span>' : ''}
+          `).join('')}
+        </div>
+      `;
+    }
+
+    applyStaticStrings();
+    renderLangSwitch();
+
+    function onTurnstileSuccess(token) {
+      if (!projectId) {
+        appContainer.innerHTML = renderStatusCard(T.invalidLink);
+        return;
+      }
+      const secMsg = document.getElementById('sec-msg');
+      if (secMsg) secMsg.innerText = T.opening;
+      fetchManifest();
+    }
+
+    function fetchManifest() {
+      const cacheBuster = new Date().getTime();
+      fetch(`${BUCKET_URL}/${projectId}/manifest.json?nocache=${cacheBuster}`, {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store'
+      })
+        .then(response => {
+          if (!response.ok) throw new Error();
+          return response.json();
+        })
+        .then(data => {
+          manifestData = data;
+          manifestVersion = data.version || cacheBuster;
+          buildGallery(data);
+          applyStaticStrings();
+        })
+        .catch(() => {
+          appContainer.innerHTML = renderStatusCard(T.accessDenied);
+        });
+    }
+
+    function switchLang(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+      T = STRINGS[currentLang];
+      localStorage.setItem('signes_lang', lang);
+      applyStaticStrings();
+      renderLangSwitch();
+
+      if (manifestData) {
+        buildGallery(manifestData, activeFaseKey);
+      } else if (!projectId && !document.getElementById('turnstile-widget')) {
+        appContainer.innerHTML = renderStatusCard(T.invalidLink);
+      }
     }
 
     function changeFaseTab(selectedKey) {
-        document.querySelectorAll('#fases-menu li').forEach(li => {
-            li.classList.remove('active-link');
-        });
-        const activeLi = document.getElementById(`nav-li-${selectedKey}`);
-        if(activeLi) activeLi.classList.add('active-link');
+      activeFaseKey = selectedKey;
+      document.querySelectorAll('#fases-menu li').forEach(li => {
+        li.classList.remove('active-link');
+      });
+      const activeLi = document.getElementById(`nav-li-${selectedKey}`);
+      if (activeLi) activeLi.classList.add('active-link');
 
-        document.querySelectorAll('.fase-section').forEach(section => {
-            section.classList.remove('active-section');
-        });
-        const activeSection = document.getElementById(`section-${selectedKey}`);
-        if(activeSection) activeSection.classList.add('active-section');
+      document.querySelectorAll('.fase-section').forEach(section => {
+        section.classList.remove('active-section');
+      });
+      const activeSection = document.getElementById(`section-${selectedKey}`);
+      if (activeSection) activeSection.classList.add('active-section');
+
+      const zipBtn = document.getElementById('zipBtn-active');
+      if (zipBtn && !zipBtn.disabled) {
+        zipBtn.dataset.fase = selectedKey;
+        const label = zipBtn.querySelector('.download-all-label');
+        if (label) label.innerText = T.downloadAll;
+      }
     }
 
-    function buildGallery(data) {
-        dataStructure = { rev1: [], rev2: [], rev3: [], signes: [] };
+    function buildGallery(data, preserveFaseKey = null) {
+      dataStructure = { rev1: [], rev2: [], rev3: [], signes: [] };
 
-        data.imagenes.forEach(fileName => {
-            const lowerName = fileName.toLowerCase();
-            if (lowerName.startsWith('rev1_')) dataStructure.rev1.push(fileName);
-            else if (lowerName.startsWith('rev2_')) dataStructure.rev2.push(fileName);
-            else if (lowerName.startsWith('rev3_')) dataStructure.rev3.push(fileName);
-            else if (lowerName.startsWith('signes_')) dataStructure.signes.push(fileName);
+      data.imagenes.forEach(fileName => {
+        const lowerName = fileName.toLowerCase();
+        if (lowerName.startsWith('rev1_')) dataStructure.rev1.push(fileName);
+        else if (lowerName.startsWith('rev2_')) dataStructure.rev2.push(fileName);
+        else if (lowerName.startsWith('rev3_')) dataStructure.rev3.push(fileName);
+        else if (lowerName.startsWith('signes_')) dataStructure.signes.push(fileName);
+      });
+
+      let hasContent = false;
+      let menuHtml = '';
+      let contentHtml = '';
+      globalActiveImages = [];
+      let firstActiveKey = null;
+
+      for (const [faseKey, group] of Object.entries(dataStructure)) {
+        if (group.length === 0) continue;
+        hasContent = true;
+        group.sort();
+
+        if (!firstActiveKey) firstActiveKey = faseKey;
+
+        menuHtml += `<li id="nav-li-${faseKey}" onclick="changeFaseTab('${faseKey}')">${escapeHtml(T.fases[faseKey])}</li>`;
+
+        contentHtml += `<section class="fase-section" id="section-${faseKey}"><div class="grid">`;
+
+        group.forEach(img => {
+          const imgUrl = `${BUCKET_URL}/${projectId}/${img}?v=${manifestVersion}`;
+          const cleanCaption = img
+            .replace(/^rev\d+_/i, '')
+            .replace(/^SIGNES_/i, '')
+            .replace(/\.[^/.]+$/, '')
+            .replace(/^[0-9]+[-_]/, '')
+            .replace(/[-_]/g, ' ');
+
+          globalActiveImages.push({ url: imgUrl, caption: cleanCaption, filename: img });
+          const currentGlobalIndex = globalActiveImages.length - 1;
+
+          const thumbnailUrl = `${BUCKET_URL}/cdn-cgi/image/width=720,quality=82,format=auto/${projectId}/${img}?v=${manifestVersion}`;
+
+          contentHtml += `
+            <figure class="image-card" onclick="openLightbox(${currentGlobalIndex})">
+              <div class="image-card-frame">
+                <img src="${thumbnailUrl}" alt="${escapeHtml(cleanCaption)}" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="image-card-footer">
+                <span class="image-caption">${escapeHtml(cleanCaption)}</span>
+                <a href="#" class="thumb-download" title="${escapeHtml(T.downloadRender)}" aria-label="${escapeHtml(T.downloadRender)}" onclick="forceDownload('${imgUrl}', '${escapeHtml(img)}', event);">
+                  ${DOWNLOAD_ICON_SVG}
+                </a>
+              </figcaption>
+            </figure>
+          `;
         });
 
-        document.getElementById('project-meta-wrapper').innerHTML = `
-            <div class="project-info-block">
-                <h1 class="project-title">${escapeHtml(data.proyecto)}</h1>
-                <div class="client-name">${escapeHtml(data.cliente)}</div>
-            </div>
-        `;
+        contentHtml += `</div></section>`;
+      }
 
-        renderLangSwitch();
+      document.getElementById('project-meta-wrapper').innerHTML = `
+        <div class="review-heading">
+          <h1 class="project-title">${escapeHtml(data.proyecto)}</h1>
+          <div class="client-name">${escapeHtml(data.cliente)}</div>
+        </div>
+        ${hasContent ? `
+          <div class="review-toolbar">
+            <nav id="reviewNavigation" class="main-nav" aria-label="Review phases">
+              <ul id="fases-menu">${menuHtml}</ul>
+            </nav>
+            <button type="button" class="download-all-btn" id="zipBtn-active" onclick="downloadAllInSection(this.dataset.fase)">
+              ${DOWNLOAD_ICON_SVG}
+              <span class="download-all-label">${escapeHtml(T.downloadAll)}</span>
+            </button>
+          </div>
+        ` : ''}
+      `;
 
-        let hasContent = false;
-        let menuHtml = '';
-        let contentHtml = '';
-        globalActiveImages = [];
-        let firstActiveKey = null;
+      renderLangSwitch();
 
-        for (const [faseKey, group] of Object.entries(dataStructure)) {
-            if (group.length === 0) continue;
-            hasContent = true;
-            group.sort();
+      contentHtml += `
+        <footer>
+          <div class="legal-notice">${escapeHtml(T.legalNotice)}</div>
+        </footer>
+      `;
 
-            if (!firstActiveKey) firstActiveKey = faseKey;
-
-            menuHtml += `<li id="nav-li-${faseKey}" onclick="changeFaseTab('${faseKey}')">${T.fases[faseKey]}</li>`;
-
-            contentHtml += `
-                <section class="fase-section" id="section-${faseKey}">
-                    <div class="fase-header">
-                        <h2 class="fase-title">${T.fases[faseKey]}</h2>
-                        <button class="download-all-btn" id="zipBtn-${faseKey}" onclick="downloadAllInSection('${faseKey}')">${T.downloadAll}</button>
-                    </div>
-                    <div class="grid">
-            `;
-
-            group.forEach(img => {
-                const imgUrl = `${BUCKET_URL}/${projectId}/${img}?v=${manifestVersion}`;
-                let cleanCaption = img.replace(/^rev\d+_/i, '').replace(/^SIGNES_/i, '').replace(/\.[^/.]+$/, '').replace(/^[0-9]+[-_]/, '').replace(/[-_]/g, ' ');
-
-                globalActiveImages.push({ url: imgUrl, caption: cleanCaption, filename: img });
-                const currentGlobalIndex = globalActiveImages.length - 1;
-
-                const thumbnailUrl = `${BUCKET_URL}/cdn-cgi/image/width=450,quality=80,format=auto/${projectId}/${img}?v=${manifestVersion}`;
-
-                contentHtml += `
-                    <div class="image-card" onclick="openLightbox(${currentGlobalIndex})">
-                        <a href="#" class="thumb-download" title="${T.downloadRender}" onclick="forceDownload('${imgUrl}', '${escapeHtml(img)}', event);">↓</a>
-                        <img src="${thumbnailUrl}" alt="${escapeHtml(img)}" loading="lazy">
-                        <div class="image-caption">${escapeHtml(cleanCaption)}</div>
-                    </div>
-                `;
-            });
-
-            contentHtml += `</div></section>`;
-        }
-
-        contentHtml += `
-            <footer>
-                <div class="legal-notice">
-                    ${T.legalNotice}
-                </div>
-            </footer>
-        `;
-
-        if (hasContent) {
-            document.getElementById('fases-menu').innerHTML = menuHtml;
-            appContainer.innerHTML = contentHtml;
-            changeFaseTab(firstActiveKey);
-        } else {
-            document.getElementById('fases-menu').innerHTML = '';
-            appContainer.innerHTML = `<div class="status-msg">${T.noImages}</div>`;
-        }
+      if (hasContent) {
+        appContainer.innerHTML = contentHtml;
+        const targetKey = (preserveFaseKey && dataStructure[preserveFaseKey]?.length) ? preserveFaseKey : firstActiveKey;
+        changeFaseTab(targetKey);
+      } else {
+        appContainer.innerHTML = renderStatusCard(T.noImages);
+      }
     }
 
     const lightbox = document.getElementById('lightbox');
@@ -763,169 +1210,169 @@
     const lightboxWrapper = document.getElementById('lightboxWrapper');
 
     function openLightbox(index) {
-        currentImageIndex = index;
-        const currentData = globalActiveImages[currentImageIndex];
-        
-        lightboxImg.src = currentData.url;
-        lightboxCaption.innerText = currentData.caption;
-        lightboxDownload.href = currentData.url;
-        lightboxDownload.setAttribute('download', currentData.filename);
-        
-        resetZoom();
-        lightbox.classList.add('active');
+      currentImageIndex = index;
+      const currentData = globalActiveImages[currentImageIndex];
+
+      lightboxImg.src = currentData.url;
+      lightboxCaption.innerText = currentData.caption;
+      lightboxDownload.href = currentData.url;
+      lightboxDownload.setAttribute('download', currentData.filename);
+
+      resetZoom();
+      lightbox.classList.add('active');
     }
 
     function toggleZoom(event) {
-        event.stopPropagation();
-        if (lightboxWrapper.classList.contains('zoomed')) {
-            resetZoom();
-        } else {
-            lightboxWrapper.classList.add('zoomed');
-            panZoom(event);
-        }
+      event.stopPropagation();
+      if (lightboxWrapper.classList.contains('zoomed')) {
+        resetZoom();
+      } else {
+        lightboxWrapper.classList.add('zoomed');
+        panZoom(event);
+      }
     }
 
     function panZoom(event) {
-        if (!lightboxWrapper.classList.contains('zoomed')) return;
-        const rect = lightboxWrapper.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        lightboxImg.style.transformOrigin = `${x}% ${y}%`;
+      if (!lightboxWrapper.classList.contains('zoomed')) return;
+      const rect = lightboxWrapper.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      lightboxImg.style.transformOrigin = `${x}% ${y}%`;
     }
 
     function resetZoom() {
-        lightboxWrapper.classList.remove('zoomed');
-        lightboxImg.style.transformOrigin = 'center center';
+      lightboxWrapper.classList.remove('zoomed');
+      lightboxImg.style.transformOrigin = 'center center';
     }
 
     function navigateImage(direction, event) {
-        event.stopPropagation();
-        currentImageIndex += direction;
-        
-        if (currentImageIndex >= globalActiveImages.length) currentImageIndex = 0;
-        if (currentImageIndex < 0) currentImageIndex = globalActiveImages.length - 1;
-        
-        openLightbox(currentImageIndex);
+      event.stopPropagation();
+      currentImageIndex += direction;
+
+      if (currentImageIndex >= globalActiveImages.length) currentImageIndex = 0;
+      if (currentImageIndex < 0) currentImageIndex = globalActiveImages.length - 1;
+
+      openLightbox(currentImageIndex);
     }
 
     function closeLightbox(event) {
-        if (event.target.id === 'lightbox' || event.target.id === 'lightboxWrapper') {
-            forceCloseLightbox();
-        }
+      if (event.target.id === 'lightbox' || event.target.id === 'lightboxWrapper') {
+        forceCloseLightbox();
+      }
     }
 
     function forceCloseLightbox() {
-        lightbox.classList.remove('active');
-        resetZoom();
+      lightbox.classList.remove('active');
+      resetZoom();
     }
 
     function forceDownload(fileUrl, fileName, event) {
-        if (event) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-        const cleanUrl = `${fileUrl.split('?')[0]}?nocache=${new Date().getTime()}`;
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const cleanUrl = `${fileUrl.split('?')[0]}?nocache=${new Date().getTime()}`;
 
-        fetch(cleanUrl, {
-            method: 'GET',
-            mode: 'cors',
-            credentials: 'omit',
-            cache: 'no-store'
-        })
+      fetch(cleanUrl, {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store'
+      })
         .then(response => {
-            if (!response.ok) throw new Error();
-            return response.blob();
+          if (!response.ok) throw new Error();
+          return response.blob();
         })
         .then(blob => {
-            const blobUrl = URL.createObjectURL(blob);
-            const tempLink = document.createElement("a");
-            tempLink.href = blobUrl;
-            tempLink.download = fileName;
-            document.body.appendChild(tempLink);
-            tempLink.click();
-            document.body.removeChild(tempLink);
-            URL.revokeObjectURL(blobUrl);
+          const blobUrl = URL.createObjectURL(blob);
+          const tempLink = document.createElement('a');
+          tempLink.href = blobUrl;
+          tempLink.download = fileName;
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+          URL.revokeObjectURL(blobUrl);
         })
         .catch(() => {
-            window.open(fileUrl, '_blank');
+          window.open(fileUrl, '_blank');
         });
     }
 
     function downloadAllInSection(faseKey) {
-        const files = dataStructure[faseKey];
-        if (!files || files.length === 0) return;
+      const files = dataStructure[faseKey];
+      if (!files || files.length === 0) return;
 
-        const btn = document.getElementById(`zipBtn-${faseKey}`);
-        const originalLabel = btn.innerText;
-        btn.disabled = true;
-        btn.innerText = T.preparingZip;
+      const btn = document.getElementById('zipBtn-active');
+      const labelEl = btn ? btn.querySelector('.download-all-label') : null;
+      if (btn) btn.disabled = true;
+      if (labelEl) labelEl.innerText = T.preparingZip;
 
-        const zip = new JSZip();
-        let completed = 0;
+      const zip = new JSZip();
+      let completed = 0;
 
-        const fetchOne = (fileName) => {
-            const imgUrl = `${BUCKET_URL}/${projectId}/${fileName}`;
-            const cleanUrl = `${imgUrl}?nocache=${new Date().getTime()}`;
-            return fetch(cleanUrl, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
-                .then(response => {
-                    if (!response.ok) throw new Error(`Failed: ${fileName}`);
-                    return response.blob();
-                })
-                .then(blob => {
-                    zip.file(fileName, blob);
-                    completed++;
-                    btn.innerText = T.zipProgress(completed, files.length);
-                });
-        };
+      const fetchOne = (fileName) => {
+        const imgUrl = `${BUCKET_URL}/${projectId}/${fileName}`;
+        const cleanUrl = `${imgUrl}?nocache=${new Date().getTime()}`;
+        return fetch(cleanUrl, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
+          .then(response => {
+            if (!response.ok) throw new Error(`Failed: ${fileName}`);
+            return response.blob();
+          })
+          .then(blob => {
+            zip.file(fileName, blob);
+            completed++;
+            if (labelEl) labelEl.innerText = T.zipProgress(completed, files.length);
+          });
+      };
 
-        const BATCH_SIZE = 4;
-        let results = [];
+      const BATCH_SIZE = 4;
+      let results = [];
 
-        function runBatch(startIndex) {
-            const batch = files.slice(startIndex, startIndex + BATCH_SIZE);
-            if (batch.length === 0) return Promise.resolve();
-            return Promise.allSettled(batch.map(fetchOne))
-                .then(batchResults => {
-                    results = results.concat(batchResults);
-                    return runBatch(startIndex + BATCH_SIZE);
-                });
-        }
+      function runBatch(startIndex) {
+        const batch = files.slice(startIndex, startIndex + BATCH_SIZE);
+        if (batch.length === 0) return Promise.resolve();
+        return Promise.allSettled(batch.map(fetchOne))
+          .then(batchResults => {
+            results = results.concat(batchResults);
+            return runBatch(startIndex + BATCH_SIZE);
+          });
+      }
 
-        runBatch(0).then(() => {
-            const failed = results.filter(r => r.status === 'rejected').length;
+      runBatch(0).then(() => {
+        const failed = results.filter(r => r.status === 'rejected').length;
 
-            return zip.generateAsync({ type: 'blob' }).then(zipBlob => {
-                const projectName = (manifestData && manifestData.proyecto) ? manifestData.proyecto : 'signes';
-                const safeName = projectName.replace(/[^a-z0-9_\-]+/gi, '_');
-                const zipFileName = `${safeName}_${faseKey}.zip`;
+        return zip.generateAsync({ type: 'blob' }).then(zipBlob => {
+          const projectName = (manifestData && manifestData.proyecto) ? manifestData.proyecto : 'signes';
+          const safeName = projectName.replace(/[^a-z0-9_\-]+/gi, '_');
+          const zipFileName = `${safeName}_${faseKey}.zip`;
 
-                const blobUrl = URL.createObjectURL(zipBlob);
-                const tempLink = document.createElement('a');
-                tempLink.href = blobUrl;
-                tempLink.download = zipFileName;
-                document.body.appendChild(tempLink);
-                tempLink.click();
-                document.body.removeChild(tempLink);
-                URL.revokeObjectURL(blobUrl);
+          const blobUrl = URL.createObjectURL(zipBlob);
+          const tempLink = document.createElement('a');
+          tempLink.href = blobUrl;
+          tempLink.download = zipFileName;
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+          URL.revokeObjectURL(blobUrl);
 
-                if (failed > 0) alert(T.zipError);
-            });
-        })
+          if (failed > 0) alert(T.zipError);
+        });
+      })
         .catch(() => {
-            alert(T.zipError);
+          alert(T.zipError);
         })
         .finally(() => {
-            btn.disabled = false;
-            btn.innerText = originalLabel;
+          if (btn) btn.disabled = false;
+          if (labelEl) labelEl.innerText = T.downloadAll;
         });
     }
 
     document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'Escape') forceCloseLightbox();
-        if (e.key === 'ArrowRight') navigateImage(1, e);
-        if (e.key === 'ArrowLeft') navigateImage(-1, e);
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') forceCloseLightbox();
+      if (e.key === 'ArrowRight') navigateImage(1, e);
+      if (e.key === 'ArrowLeft') navigateImage(-1, e);
     });
-</script>
+  </script>
 </body>
 </html>
