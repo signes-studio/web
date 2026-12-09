@@ -5,6 +5,7 @@
 :root {
   --plaster-wall: #E5E3DD;
   --paper-mount: #FAF9F5;
+  --paper-fineart: #F7F4ED;
   --carbon-ink: #151514;
   --muted-stone: #74726C;
   --frame-bg: #EAE8E1;
@@ -35,6 +36,26 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+}
+
+body {
+  background-image: radial-gradient(
+    ellipse 85% 75% at 50% 38%,
+    rgba(255, 253, 248, 0.34) 0%,
+    rgba(28, 25, 20, 0.03) 100%
+  );
+}
+
+/* Subtle mineral plaster texture on the gallery wall */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
 ::selection {
@@ -246,46 +267,68 @@ button {
   padding: 0 20px;
 }
 
-/* Hahnemühle Cotton-Rag Sheet & Asymmetric Faldón */
+/* Hahnemühle Cotton-Rag Fine-Art Sheet */
 .hahnemuhle-sheet {
+  --sheet-margin: 18px;
+  --sheet-bottom: 30px;
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--paper-mount);
-  padding: 20px 20px 62px 20px;
+  background: linear-gradient(168deg, #FAF8F3 0%, #F4F1EA 100%);
+  padding: var(--sheet-margin) var(--sheet-margin) var(--sheet-bottom) var(--sheet-margin);
   cursor: zoom-in;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 1px 2px rgba(21, 21, 20, 0.16),
-    0 18px 36px -12px rgba(21, 21, 20, 0.16),
-    1px 2px 0 rgba(210, 207, 198, 0.9);
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(176, 169, 156, 0.42),
+    inset -1px 0 0 rgba(176, 169, 156, 0.28),
+    0 1px 2px rgba(28, 25, 20, 0.09),
+    0 12px 26px -12px rgba(28, 25, 20, 0.16),
+    0 32px 64px -26px rgba(28, 25, 20, 0.2);
   transition:
-    transform 0.45s var(--ease-sheet),
-    box-shadow 0.45s var(--ease-sheet);
+    transform 0.5s var(--ease-sheet),
+    box-shadow 0.5s var(--ease-sheet);
+}
+
+/* Tactile cotton-rag fiber grain on the paper margin (sits behind the photograph) */
+.hahnemuhle-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 .hahnemuhle-sheet:hover,
 .hahnemuhle-sheet:focus-visible {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 4px rgba(21, 21, 20, 0.18),
-    0 26px 46px -14px rgba(21, 21, 20, 0.22),
-    1px 2px 0 rgba(210, 207, 198, 0.95);
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(176, 169, 156, 0.45),
+    inset -1px 0 0 rgba(176, 169, 156, 0.3),
+    0 2px 4px rgba(28, 25, 20, 0.11),
+    0 18px 36px -14px rgba(28, 25, 20, 0.2),
+    0 40px 72px -28px rgba(28, 25, 20, 0.24);
 }
 
-/* Subtle baryta ink impression around photograph */
+/* Hairline edge where pigment meets cotton paper */
 .baryta-deboss {
-  box-shadow: 0 0 0 1px rgba(20, 20, 19, 0.09);
+  box-shadow: 0 0 0 1px rgba(28, 25, 20, 0.06);
   overflow: hidden;
   background-color: var(--frame-bg);
 }
 
-/* Mobile Plate Sizing: single centered postcard fitting both viewport width and height */
+/* Mobile Plate Sizing: single centered print fitting both viewport width and height */
 .plate-frame {
-  width: min(82vw, 380px, calc((100dvh - 210px) * var(--ratio, 1)));
+  width: min(84dvw, 400px, calc((100dvh - 180px) * var(--ratio, 1)));
   aspect-ratio: var(--ratio, 1);
   position: relative;
+  z-index: 1;
 }
 
 .plate-frame picture {
@@ -303,14 +346,16 @@ button {
   -webkit-user-drag: none;
 }
 
-/* Asymmetric Faldón Caption */
+/* Authorial Graphite Colophon */
 .faldon-caption {
   position: absolute;
-  bottom: 16px;
-  left: 20px;
-  right: 20px;
+  bottom: 0;
+  left: var(--sheet-margin);
+  right: var(--sheet-margin);
+  height: var(--sheet-bottom);
+  z-index: 1;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   text-align: left;
@@ -318,29 +363,29 @@ button {
 
 .caption-meta {
   min-width: 0;
-}
-
-.caption-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--carbon-ink);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.375;
+  display: flex;
+  align-items: baseline;
+  gap: 0.42em;
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: rgba(28, 26, 23, 0.8);
+  letter-spacing: -0.005em;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.caption-sep {
+  color: rgba(28, 26, 23, 0.34);
+  user-select: none;
 }
 
 .caption-client {
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-size: 13px;
-  color: rgba(21, 21, 20, 0.85);
-  line-height: 1.375;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1.15em;
+  color: rgba(28, 26, 23, 0.7);
 }
 
 .studio-link {
@@ -736,12 +781,8 @@ dialog.sheet-dialog::backdrop {
     font-size: 13.5px;
   }
 
-  .caption-title {
-    font-size: 13px;
-  }
-
-  .caption-client {
-    font-size: 14px;
+  .caption-meta {
+    font-size: 0.72rem;
   }
 
   .sheet-card {
@@ -768,17 +809,12 @@ dialog.sheet-dialog::backdrop {
   }
 
   .hahnemuhle-sheet {
-    padding: 32px 32px 82px 32px;
-  }
-
-  .faldon-caption {
-    bottom: 22px;
-    left: 32px;
-    right: 32px;
+    --sheet-margin: clamp(26px, 3.2dvh, 40px);
+    --sheet-bottom: clamp(40px, 4.9dvh, 60px);
   }
 
   .plate-frame {
-    height: min(clamp(320px, 72dvh, 960px), calc(100dvh - 248px), calc((100dvw - 160px) / var(--ratio, 1)));
+    height: min(clamp(340px, 74dvh, 980px), calc(100dvh - 220px), calc((100dvw - 160px) / var(--ratio, 1)));
     width: auto;
     aspect-ratio: var(--ratio, 1);
   }
