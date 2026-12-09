@@ -4,8 +4,8 @@
 
 :root {
   --plaster-wall: #E5E3DD;
-  --paper-mount: #FAF9F5;
-  --paper-fineart: #F7F4ED;
+  --paper-mount: #FFFFFF;
+  --paper-fineart: #FFFFFF;
   --carbon-ink: #151514;
   --muted-stone: #74726C;
   --frame-bg: #EAE8E1;
@@ -268,30 +268,26 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(168deg, #FAF8F3 0%, #F4F1EA 100%);
+  background-color: var(--paper-fineart);
   padding: var(--sheet-margin) var(--sheet-margin) var(--sheet-bottom) var(--sheet-margin);
   cursor: zoom-in;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 1px 0 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(176, 169, 156, 0.42),
-    inset -1px 0 0 rgba(176, 169, 156, 0.28),
-    0 1px 2px rgba(28, 25, 20, 0.09),
-    0 12px 26px -12px rgba(28, 25, 20, 0.16),
-    0 32px 64px -26px rgba(28, 25, 20, 0.2);
+    0 0 0 1px rgba(21, 21, 20, 0.06),
+    0 12px 26px -12px rgba(21, 21, 20, 0.14),
+    0 30px 60px -26px rgba(21, 21, 20, 0.18);
   transition:
     transform 0.5s var(--ease-sheet),
     box-shadow 0.5s var(--ease-sheet);
 }
 
-/* Tactile cotton-rag fiber grain on the paper margin (sits behind the photograph) */
+/* Subtle paper fiber grain on the white margin (sits behind the photograph) */
 .hahnemuhle-sheet::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.035;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -301,13 +297,9 @@ button {
 .hahnemuhle-sheet:focus-visible {
   transform: translateY(-3px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 1px 0 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(176, 169, 156, 0.45),
-    inset -1px 0 0 rgba(176, 169, 156, 0.3),
-    0 2px 4px rgba(28, 25, 20, 0.11),
-    0 18px 36px -14px rgba(28, 25, 20, 0.2),
-    0 40px 72px -28px rgba(28, 25, 20, 0.24);
+    0 0 0 1px rgba(21, 21, 20, 0.08),
+    0 18px 36px -14px rgba(21, 21, 20, 0.18),
+    0 38px 70px -28px rgba(21, 21, 20, 0.22);
 }
 
 /* Hairline edge where pigment meets cotton paper */
@@ -559,23 +551,19 @@ dialog.sheet-dialog::backdrop {
   transition: none;
 }
 
-/* --- Contact Modal (Bespoke Atelier Cotton Label) --- */
+/* --- Contact Modal (Bespoke Fine-Art White Label) --- */
 .sheet-card {
   position: relative;
   width: min(calc(100vw - 32px), 472px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  background: linear-gradient(166deg, #FAF8F2 0%, #F2EFE7 100%);
+  background-color: var(--paper-fineart);
   color: #1D1C19;
   padding: 10px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    inset 1px 0 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(170, 162, 148, 0.48),
-    inset -1px 0 0 rgba(170, 162, 148, 0.32),
-    0 1px 2px rgba(28, 25, 20, 0.1),
-    0 16px 38px -14px rgba(28, 25, 20, 0.2),
-    0 38px 76px -28px rgba(28, 25, 20, 0.26);
+    0 0 0 1px rgba(21, 21, 20, 0.06),
+    0 12px 26px -12px rgba(21, 21, 20, 0.14),
+    0 30px 60px -26px rgba(21, 21, 20, 0.2);
 }
 
 .sheet-card::before {
@@ -584,7 +572,7 @@ dialog.sheet-dialog::backdrop {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.075;
+  opacity: 0.035;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
   background-size: 180px 180px;

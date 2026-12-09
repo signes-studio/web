@@ -97,65 +97,39 @@ function generateFolderHtml(folderName, folderData) {
                 <span class="file-icon ${f.typeClass}" aria-hidden="true">${f.ext}</span>
                 <div class="file-info">
                   <span class="file-name" title="${f.name}">${f.name}</span>
-                  <span class="file-size">${f.formattedSize}</span>
+                  <span class="file-size tabular-nums">${f.formattedSize}</span>
                 </div>
               </div>
-              <a href="/files/${folderName}/${encodedName}" download="${f.name}" data-filename="${f.name}" target="_blank" rel="noopener" class="file-action-btn" title="Descargar ${f.name}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
+              <a href="/files/${folderName}/${encodedName}" download="${f.name}" data-filename="${f.name}" target="_blank" rel="noopener" class="file-action-btn" title="Descargar ${f.name}" aria-label="Descargar ${f.name}">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2.5v8.5" />
+                  <path d="M4.75 7.75 8 11l3.25-3.25" />
+                  <line x1="3" y1="13.5" x2="13" y2="13.5" />
                 </svg>
               </a>
             </li>`;
   }).join('\n\n');
 
-  // Expiration Badge
+  // Quiet editorial expiration note
   let expirationBadgeHtml = '';
   if (expiration && expiration.date) {
     if (expiration.isExpired) {
       expirationBadgeHtml = `
-          <div class="expiration-notice expired" title="Esta transferencia ha superado su fecha de caducidad.">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <span>⚠️ Enlace caducado el ${expiration.formattedDate}</span>
-          </div>`;
+            <p class="expiration-notice expired" title="Esta transferencia ha superado su fecha de caducidad.">
+              Enlace caducado el ${expiration.formattedDate}
+            </p>`;
     } else if (expiration.daysLeft <= 3) {
       expirationBadgeHtml = `
-          <div class="expiration-notice expiring-soon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>Caduca el ${expiration.formattedDate} (en ${expiration.daysLeft} días)</span>
-          </div>`;
+            <p class="expiration-notice expiring-soon">
+              Caduca el ${expiration.formattedDate} (${expiration.daysLeft} ${expiration.daysLeft === 1 ? 'día' : 'días'})
+            </p>`;
     } else {
       expirationBadgeHtml = `
-          <div class="expiration-notice active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>Disponible hasta el ${expiration.formattedDate} (${expiration.daysLeft} días restantes)</span>
-          </div>`;
+            <p class="expiration-notice active">
+              Disponible hasta el ${expiration.formattedDate}
+            </p>`;
     }
-  } else {
-    expirationBadgeHtml = `
-          <div class="expiration-notice active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 14 14"></polyline>
-            </svg>
-            <span>Sin fecha de caducidad</span>
-          </div>`;
   }
-
-  const transferTitleDisplay = folderName.toUpperCase();
 
   return `<!--
     SIGNES.STUDIO — Transferencia de archivos (/files/${folderName})
@@ -166,15 +140,15 @@ function generateFolderHtml(folderName, folderData) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIGNES.STUDIO — Transferencia ${folderName}</title>
+  <title>SIGNES.STUDIO — ${folderName}</title>
   <meta name="description" content="Descarga de archivos para ${folderName} por SIGNES.STUDIO.">
-  
+
   <!-- Strict Privacy Directives: Private URL, do not index -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
 
   <!-- Open Graph / Link Previews -->
-  <meta property="og:title" content="SIGNES.STUDIO — Transferencia ${folderName}">
+  <meta property="og:title" content="SIGNES.STUDIO — ${folderName}">
   <meta property="og:description" content="Descarga de documentación y archivos por SIGNES.STUDIO.">
   <meta property="og:image" content="https://signes.studio${config.defaultBgImage}">
   <meta property="og:type" content="website">
@@ -186,144 +160,103 @@ function generateFolderHtml(folderName, folderData) {
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Fonts & Stylesheet -->
+  <!-- Editorial & Neo-Grotesk Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/files/transfer.css?v=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/files/transfer.css?v=2.0">
 </head>
 <body>
 
-  <!-- Fullscreen Architectural Background -->
-  <img 
-    src="${config.defaultBgImage}" 
-    alt="SIGNES.STUDIO Visual Research" 
-    class="bg-image" 
-    fetchpriority="high"
-  >
-  <div class="bg-overlay"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-heading">
+          <a href="/" class="brand-home" aria-label="signes.studio home">
+            <img src="/img/logo-signes-horizontal.png" alt="signes.studio" class="brand-wordmark" width="300" height="53" decoding="async">
+          </a>
+        </div>
+        <p class="brand-tagline">visual research for architecture</p>
+      </div>
+    </div>
+  </header>
 
-  <!-- Viewport Container -->
   <main class="transfer-viewport">
     <div class="transfer-container">
-      
-      <!-- WeTransfer-style Transfer Window Card -->
       <section class="transfer-card" aria-label="Transferencia de archivos">
-        
-        <!-- Brand Row -->
-        <div class="card-brand">
-          <div>
-            <a href="/" class="brand-link" aria-label="SIGNES.STUDIO Inicio">
-              <img src="/img/logo-signes-horizontal.png" alt="signes.studio" width="300" height="53" style="height: 19px; width: auto; display: block;" decoding="async">
+        <div class="transfer-frame">
+
+          <div class="card-overview">
+            <span class="folder-ref tabular-nums">${folderName}</span>
+            <h1 class="transfer-title">Archivos listos para descargar</h1>
+            <p class="transfer-meta tabular-nums">
+              <span>${count} archivo${count === 1 ? '' : 's'}</span>
+              <span class="meta-separator" aria-hidden="true">·</span>
+              <span>${totalFormatted}</span>
+            </p>${expirationBadgeHtml}
+          </div>
+
+          <div class="card-actions">
+            <a
+              href="/files/${folderName}/${zipName}"
+              download="${zipName}"
+              class="btn-download-all"
+              id="downloadAllBtn"
+              title="Descargar todos los archivos comprimidos en un archivo .zip"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8.5" />
+                <path d="M4.75 7.75 8 11l3.25-3.25" />
+                <line x1="3" y1="13.5" x2="13" y2="13.5" />
+              </svg>
+              <span class="tabular-nums">Descargar todo (.zip · ${zipFormatted})</span>
             </a>
-            <p class="brand-tagline">Visual Research for Architecture</p>
-          </div>
-          <span class="folder-badge">${transferTitleDisplay}</span>
-        </div>
 
-        <!-- Transfer Status Overview -->
-        <div class="card-overview">
-          <div class="transfer-icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </div>
-          <h1 class="transfer-title">Archivos listos para descargar</h1>
-          <p class="transfer-meta">
-            <span>${count} archivo${count === 1 ? '' : 's'}</span>
-            <span class="meta-separator">·</span>
-            <span>${totalFormatted}</span>
-          </p>
-          ${expirationBadgeHtml}
-        </div>
-
-        <!-- Actions -->
-        <div class="card-actions">
-          <!-- Primary CTA Button (Instant ZIP Download) -->
-          <a 
-            href="/files/${folderName}/${zipName}" 
-            download="${zipName}" 
-            class="btn-download-all" 
-            id="downloadAllBtn"
-            title="Descargar todos los archivos comprimidos en un archivo .zip"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Descargar todo (.zip · ${zipFormatted})</span>
-          </a>
-
-          <!-- Secondary Action: Copy Transfer Link -->
-          <button type="button" class="btn-copy" id="copyLinkBtn" title="Copiar enlace de descarga para compartir">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            <span>Copiar enlace de descarga</span>
-          </button>
-        </div>
-
-        <!-- Files List Breakdown -->
-        <div class="card-files-section">
-          <div class="files-header">
-            <span>Contenido incluido (${count})</span>
-            <span>Descargar</span>
+            <button type="button" class="btn-copy" id="copyLinkBtn" title="Copiar enlace de descarga">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Copiar enlace</span>
+            </button>
           </div>
 
-          <ul class="files-list" aria-label="Lista de archivos incluidos">
+          <div class="card-files-section">
+            <ul class="files-list" aria-label="Lista de archivos incluidos">
 ${filesListHtml}
-          </ul>
-        </div>
-${folderData.uploadUrl ? `
-        <!-- Card Upload Section (OneDrive) -->
-        <div class="card-upload-section">
-          <div class="upload-header">
-            <span>Aportar archivos</span>
-            <span>OneDrive</span>
+            </ul>
           </div>
-          <p class="upload-desc">¿Necesitas enviarnos planos, modelos o documentación para este proyecto? Puedes subirlos directamente a nuestro OneDrive aquí:</p>
-          <a 
-            href="${folderData.uploadUrl}" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="btn-upload" 
-            title="Subir archivos directamente a OneDrive"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            <span>Subir archivos a esta carpeta</span>
-          </a>
-        </div>` : ''}
+${folderData.uploadUrl ? `
+          <div class="card-upload-section">
+            <p class="upload-desc">¿Necesitas enviarnos planos, modelos o documentación para este proyecto?</p>
+            <a
+              href="${folderData.uploadUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-upload"
+              title="Subir archivos directamente a OneDrive"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 11V2.5" />
+                <path d="M4.75 5.75 8 2.5l3.25 3.25" />
+                <line x1="3" y1="13.5" x2="13" y2="13.5" />
+              </svg>
+              <span>Subir archivos</span>
+            </a>
+          </div>` : ''}
 
-        <!-- Card Footer -->
-        <footer class="card-footer">
-          <span>${config.studioName}</span>
-          <a href="mailto:${config.studioEmail}" class="footer-link">${config.studioEmail}</a>
-        </footer>
+          <footer class="card-footer">
+            <span>Valencia, Spain</span>
+            <a href="mailto:${config.studioEmail}" class="footer-link">${config.studioEmail}</a>
+          </footer>
 
+        </div>
       </section>
-
     </div>
   </main>
 
-  <!-- Bottom Right Credits (Desktop) -->
-  <aside class="bg-credits" aria-hidden="true">
-    <span>SIGNES.STUDIO</span>
-    <span class="bg-credits-dot"></span>
-    <span>Visual Research for Architecture</span>
-  </aside>
-
-  <!-- Toast Notification -->
   <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
 
-  <!-- Embedded Transfer Engine Config -->
   <script>
     window.__TRANSFER_CONFIG__ = {
       folderName: ${JSON.stringify(folderName)},
@@ -331,7 +264,7 @@ ${folderData.uploadUrl ? `
       webhookUrl: ${JSON.stringify(config.webhookUrl || "")}
     };
   </script>
-  <script src="/files/transfer.js?v=1.0"></script>
+  <script src="/files/transfer.js?v=2.0"></script>
 </body>
 </html>`;
 }

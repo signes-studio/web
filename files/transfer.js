@@ -101,18 +101,18 @@
         const originalHtml = downloadAllBtn.innerHTML;
         downloadAllBtn.classList.add('downloading');
         downloadAllBtn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
             <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
             <path d="M12 2a10 10 0 0 1 10 10"></path>
           </svg>
-          <span>Iniciando descarga...</span>
+          <span>Iniciando descarga…</span>
         `;
 
-        showToast('Descargando ' + zipFile + '...');
+        showToast('Descargando ' + zipFile);
 
         setTimeout(() => {
           downloadAllBtn.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span>Descarga iniciada</span>
@@ -155,12 +155,12 @@
           copyLinkBtn.classList.add('copied');
           const origCopyHtml = copyLinkBtn.innerHTML;
           copyLinkBtn.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>¡Enlace copiado!</span>
+            <span>Enlace copiado</span>
           `;
-          showToast('Enlace de transferencia copiado');
+          showToast('Enlace copiado');
 
           setTimeout(() => {
             copyLinkBtn.classList.remove('copied');
