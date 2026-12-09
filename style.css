@@ -11,7 +11,6 @@
   --frame-bg: #EAE8E1;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Archivo', 'Inter', sans-serif;
   --font-serif-italic: 'Newsreader', Georgia, serif;
 
   --tracking-tight: -0.015em;
@@ -173,26 +172,21 @@ button {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 20px;
   font-size: 13px;
   letter-spacing: var(--tracking-tight);
 }
 
 .nav-item {
   padding: 4px 0;
-  color: var(--muted-stone);
+  color: rgba(28, 26, 23, 0.72);
   font-weight: 400;
   transition: color 0.18s ease;
 }
 
 .nav-item:hover,
-.nav-item:focus-visible {
-  color: var(--carbon-ink);
-}
-
+.nav-item:focus-visible,
 .nav-item.is-active {
   color: var(--carbon-ink);
-  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -773,7 +767,6 @@ dialog.sheet-dialog::backdrop {
   }
 
   .site-nav {
-    gap: 28px;
     font-size: 13.5px;
   }
 

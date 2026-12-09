@@ -41,7 +41,7 @@
   <!-- Editorial & Neo-Grotesk Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3.6">
 
   <script type="application/ld+json">
@@ -88,10 +88,9 @@
         <p class="brand-tagline">visual research for architecture</p>
       </div>
 
-      <!-- Top-Right: Essential Navigation -->
-      <nav aria-label="Exhibition navigation" class="site-nav">
-        <a href="#work" id="nav-work" class="nav-item is-active">work</a>
-        <button type="button" id="nav-contact" class="nav-item" aria-haspopup="dialog" aria-controls="contact-modal">contact</button>
+      <!-- Top-Right: Studio Info -->
+      <nav aria-label="Studio information" class="site-nav">
+        <button type="button" id="nav-contact" class="nav-item" aria-haspopup="dialog" aria-controls="contact-modal">info</button>
       </nav>
 
     </div>
@@ -377,7 +376,6 @@
       const cards = Array.from(document.querySelectorAll('.artwork-card'));
       const galleryStatus = document.getElementById('gallery-status');
       const brandHome = document.getElementById('brand-home');
-      const navWork = document.getElementById('nav-work');
       const navContact = document.getElementById('nav-contact');
 
       const inspectModal = document.getElementById('inspection-modal');
@@ -457,7 +455,6 @@
 
       function syncNavState() {
         const contactOpen = contactModal && contactModal.open;
-        if (navWork) navWork.classList.toggle('is-active', !contactOpen);
         if (navContact) navContact.classList.toggle('is-active', Boolean(contactOpen));
       }
 
@@ -945,7 +942,6 @@
       }
 
       if (brandHome) brandHome.addEventListener('click', resetToWork);
-      if (navWork) navWork.addEventListener('click', resetToWork);
 
       if (navContact && contactModal) {
         navContact.addEventListener('click', () => {
