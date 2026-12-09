@@ -778,7 +778,7 @@ dialog.sheet-dialog::backdrop {
   }
 
   .plate-frame {
-    height: min(clamp(300px, 54vh, 560px), calc((100vw - 160px) / var(--ratio, 1)));
+    height: min(clamp(320px, 72dvh, 960px), calc(100dvh - 248px), calc((100dvw - 160px) / var(--ratio, 1)));
     width: auto;
     aspect-ratio: var(--ratio, 1);
   }
