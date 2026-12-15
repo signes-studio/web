@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIGNES.STUDIO — Visual Research for Architecture</title>
   <meta name="description" content="SIGNES.STUDIO is an independent visual research practice specializing in architectural visualization and external visual direction. Based in Valencia, working with architecture firms worldwide.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#E5E3DD">
   <link rel="canonical" href="https://signes.studio/">
 
@@ -28,6 +28,7 @@
   <meta name="twitter:title" content="SIGNES.STUDIO — Visual Research for Architecture">
   <meta name="twitter:description" content="Independent visual research practice specializing in architectural visualization and external visual direction.">
   <meta name="twitter:image" content="https://signes.studio/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="SIGNES.STUDIO — CEIP Riu Xuquer architectural visualization">
 
   <!-- Favicons -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -47,25 +48,155 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "SIGNES.STUDIO",
-    "founder": {
-      "@type": "Person",
-      "name": "Luis Signes"
-    },
-    "description": "Independent visual research practice specializing in architectural visualization and external visual direction.",
-    "url": "https://signes.studio",
-    "email": "office@signes.studio",
-    "telephone": "+34614459144",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Valencia",
-      "addressCountry": "ES"
-    },
-    "sameAs": [
-      "https://linkedin.com/company/signes-studio",
-      "https://behance.net/signes-studio",
-      "https://instagram.com/bysignes.studio"
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://signes.studio/#studio",
+        "name": "SIGNES.STUDIO",
+        "alternateName": "Signes Studio",
+        "founder": {
+          "@type": "Person",
+          "name": "Luis Signes"
+        },
+        "description": "Independent visual research practice specializing in architectural visualization and external visual direction.",
+        "url": "https://signes.studio/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://signes.studio/#logo",
+          "url": "https://signes.studio/img/logo-signes-horizontal.png",
+          "contentUrl": "https://signes.studio/img/logo-signes-horizontal.png",
+          "width": 300,
+          "height": 53,
+          "caption": "SIGNES.STUDIO — Signes Studio logo"
+        },
+        "image": [
+          { "@id": "https://signes.studio/#plate-1-image" },
+          { "@id": "https://signes.studio/#plate-2-image" },
+          { "@id": "https://signes.studio/#plate-3-image" },
+          { "@id": "https://signes.studio/#plate-4-image" },
+          { "@id": "https://signes.studio/#plate-5-image" }
+        ],
+        "email": "office@signes.studio",
+        "telephone": "+34614459144",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Valencia",
+          "addressCountry": "ES"
+        },
+        "sameAs": [
+          "https://linkedin.com/company/signes-studio",
+          "https://behance.net/signes-studio",
+          "https://instagram.com/bysignes.studio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://signes.studio/#website",
+        "url": "https://signes.studio/",
+        "name": "SIGNES.STUDIO",
+        "alternateName": "Signes Studio",
+        "publisher": { "@id": "https://signes.studio/#studio" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://signes.studio/#webpage",
+        "url": "https://signes.studio/",
+        "name": "SIGNES.STUDIO — Visual Research for Architecture",
+        "description": "SIGNES.STUDIO is an independent visual research practice specializing in architectural visualization and external visual direction. Based in Valencia, working with architecture firms worldwide.",
+        "isPartOf": { "@id": "https://signes.studio/#website" },
+        "about": { "@id": "https://signes.studio/#studio" },
+        "primaryImageOfPage": { "@id": "https://signes.studio/#plate-1-image" },
+        "mainEntity": { "@id": "https://signes.studio/#gallery" }
+      },
+      {
+        "@type": "ImageGallery",
+        "@id": "https://signes.studio/#gallery",
+        "name": "SIGNES.STUDIO Architectural Visualization Gallery",
+        "description": "Selected architectural visualization and visual research plates by SIGNES.STUDIO (Signes Studio).",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "associatedMedia": [
+          { "@id": "https://signes.studio/#plate-1-image" },
+          { "@id": "https://signes.studio/#plate-2-image" },
+          { "@id": "https://signes.studio/#plate-3-image" },
+          { "@id": "https://signes.studio/#plate-4-image" },
+          { "@id": "https://signes.studio/#plate-5-image" }
+        ]
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://signes.studio/#plate-1-image",
+        "url": "https://signes.studio/#plate-1",
+        "contentUrl": "https://signes.studio/img/SIGNES_01-Garden-Villa-1200.jpg",
+        "name": "Garden Villa — Architectural Visualization by SIGNES.STUDIO",
+        "caption": "Garden Villa exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for Gró.Works",
+        "description": "Exterior architectural visualization of Garden Villa created by SIGNES.STUDIO (Signes Studio) for Gró.Works.",
+        "width": 1200,
+        "height": 1200,
+        "encodingFormat": "image/jpeg",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "creditText": "SIGNES.STUDIO (Signes Studio)",
+        "copyrightNotice": "© 2026 SIGNES.STUDIO"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://signes.studio/#plate-2-image",
+        "url": "https://signes.studio/#plate-2",
+        "contentUrl": "https://signes.studio/img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg",
+        "name": "CEIP Riu Xuquer — Architectural Visualization by SIGNES.STUDIO",
+        "caption": "CEIP Riu Xuquer exterior architectural visualization and visual research by SIGNES.STUDIO (Signes Studio)",
+        "description": "Oblique exterior architectural visualization of CEIP Riu Xuquer by SIGNES.STUDIO (Signes Studio).",
+        "width": 1200,
+        "height": 720,
+        "encodingFormat": "image/jpeg",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "creditText": "SIGNES.STUDIO (Signes Studio)",
+        "copyrightNotice": "© 2026 SIGNES.STUDIO"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://signes.studio/#plate-3-image",
+        "url": "https://signes.studio/#plate-3",
+        "contentUrl": "https://signes.studio/img/SIGNES_01-Exterior-1200.jpg",
+        "name": "Hivernacle Exterior — Architectural Visualization by SIGNES.STUDIO",
+        "caption": "Hivernacle greenhouse exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for Arqtistic",
+        "description": "Exterior architectural visualization of the Hivernacle greenhouse project by SIGNES.STUDIO (Signes Studio) for Arqtistic.",
+        "width": 1200,
+        "height": 1500,
+        "encodingFormat": "image/jpeg",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "creditText": "SIGNES.STUDIO (Signes Studio)",
+        "copyrightNotice": "© 2026 SIGNES.STUDIO"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://signes.studio/#plate-4-image",
+        "url": "https://signes.studio/#plate-4",
+        "contentUrl": "https://signes.studio/img/SIGNES_03-Interior-B-1200.jpg",
+        "name": "Hivernacle Interior — Architectural Visualization by SIGNES.STUDIO",
+        "caption": "Hivernacle interior architectural visualization by SIGNES.STUDIO (Signes Studio) for Arqtistic",
+        "description": "Interior architectural visualization of the Hivernacle project by SIGNES.STUDIO (Signes Studio) for Arqtistic.",
+        "width": 1200,
+        "height": 900,
+        "encodingFormat": "image/jpeg",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "creditText": "SIGNES.STUDIO (Signes Studio)",
+        "copyrightNotice": "© 2026 SIGNES.STUDIO"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://signes.studio/#plate-5-image",
+        "url": "https://signes.studio/#plate-5",
+        "contentUrl": "https://signes.studio/img/SIGNES_01-Exterior-St-Vicent-1200.jpg",
+        "name": "Reforma St Vicent — Architectural Visualization by SIGNES.STUDIO",
+        "caption": "Reforma St Vicent exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for tresmes",
+        "description": "Exterior architectural visualization of Reforma St Vicent by SIGNES.STUDIO (Signes Studio) for tresmes.",
+        "width": 1200,
+        "height": 1500,
+        "encodingFormat": "image/jpeg",
+        "creator": { "@id": "https://signes.studio/#studio" },
+        "creditText": "SIGNES.STUDIO (Signes Studio)",
+        "copyrightNotice": "© 2026 SIGNES.STUDIO"
+      }
     ]
   }
   </script>
@@ -82,7 +213,7 @@
       <div class="brand-group">
         <h1 class="brand-heading">
           <a href="#work" id="brand-home" class="brand-home" aria-label="signes.studio home">
-            <img src="img/logo-signes-horizontal.png" alt="signes.studio" class="brand-wordmark" width="300" height="53" decoding="async">
+            <img src="img/logo-signes-horizontal.png" alt="SIGNES.STUDIO — Signes Studio" class="brand-wordmark" width="300" height="53" decoding="async">
           </a>
         </h1>
         <p class="brand-tagline">visual research for architecture</p>
@@ -125,7 +256,7 @@
           <div class="plate-frame baryta-deboss" style="--ratio: 1;">
             <picture>
               <source type="image/webp" srcset="img/SIGNES_01-Garden-Villa-640.webp 640w, img/SIGNES_01-Garden-Villa-1200.webp 1200w, img/SIGNES_01-Garden-Villa-1920.webp 1920w, img/SIGNES_01-Garden-Villa-2560.webp 2560w" sizes="(max-width: 819px) 82vw, 55vw">
-              <img src="img/SIGNES_01-Garden-Villa-1200.jpg" srcset="img/SIGNES_01-Garden-Villa-640.jpg 640w, img/SIGNES_01-Garden-Villa-1200.jpg 1200w, img/SIGNES_01-Garden-Villa-1920.jpg 1920w, img/SIGNES_01-Garden-Villa-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 55vw" alt="Garden Villa exterior architectural visualization by Gró.Works" class="plate-img" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async">
+              <img src="img/SIGNES_01-Garden-Villa-1200.jpg" srcset="img/SIGNES_01-Garden-Villa-640.jpg 640w, img/SIGNES_01-Garden-Villa-1200.jpg 1200w, img/SIGNES_01-Garden-Villa-1920.jpg 1920w, img/SIGNES_01-Garden-Villa-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 55vw" alt="Garden Villa — Exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for Gró.Works" class="plate-img" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async">
             </picture>
           </div>
           <figcaption class="faldon-caption">
@@ -155,7 +286,7 @@
           <div class="plate-frame baryta-deboss" style="--ratio: 1.6667;">
             <picture>
               <source type="image/webp" srcset="img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-640.webp 640w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.webp 1200w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1920.webp 1920w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-2560.webp 2560w" sizes="(max-width: 819px) 82vw, 75vw">
-              <img src="img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg" srcset="img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-640.jpg 640w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg 1200w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1920.jpg 1920w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 75vw" alt="CEIP Riu Xuquer exterior architectural visualization" class="plate-img" width="1200" height="720" loading="lazy" fetchpriority="low" decoding="async">
+              <img src="img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg" srcset="img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-640.jpg 640w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg 1200w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1920.jpg 1920w, img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 75vw" alt="CEIP Riu Xuquer — Exterior architectural visualization and visual research by SIGNES.STUDIO (Signes Studio)" class="plate-img" width="1200" height="720" fetchpriority="low" decoding="async">
             </picture>
           </div>
           <figcaption class="faldon-caption">
@@ -186,7 +317,7 @@
           <div class="plate-frame baryta-deboss" style="--ratio: 0.8;">
             <picture>
               <source type="image/webp" srcset="img/SIGNES_01-Exterior-640.webp 640w, img/SIGNES_01-Exterior-1200.webp 1200w, img/SIGNES_01-Exterior-1920.webp 1920w, img/SIGNES_01-Exterior-2560.webp 2560w" sizes="(max-width: 819px) 82vw, 45vw">
-              <img src="img/SIGNES_01-Exterior-1200.jpg" srcset="img/SIGNES_01-Exterior-640.jpg 640w, img/SIGNES_01-Exterior-1200.jpg 1200w, img/SIGNES_01-Exterior-1920.jpg 1920w, img/SIGNES_01-Exterior-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 45vw" alt="Hivernacle greenhouse exterior architectural visualization" class="plate-img" width="1200" height="1500" loading="lazy" fetchpriority="low" decoding="async">
+              <img src="img/SIGNES_01-Exterior-1200.jpg" srcset="img/SIGNES_01-Exterior-640.jpg 640w, img/SIGNES_01-Exterior-1200.jpg 1200w, img/SIGNES_01-Exterior-1920.jpg 1920w, img/SIGNES_01-Exterior-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 45vw" alt="Hivernacle — Greenhouse exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for Arqtistic" class="plate-img" width="1200" height="1500" fetchpriority="low" decoding="async">
             </picture>
           </div>
           <figcaption class="faldon-caption">
@@ -217,7 +348,7 @@
           <div class="plate-frame baryta-deboss" style="--ratio: 1.3333;">
             <picture>
               <source type="image/webp" srcset="img/SIGNES_03-Interior-B-640.webp 640w, img/SIGNES_03-Interior-B-1200.webp 1200w, img/SIGNES_03-Interior-B-1920.webp 1920w, img/SIGNES_03-Interior-B-2560.webp 2560w" sizes="(max-width: 819px) 82vw, 65vw">
-              <img src="img/SIGNES_03-Interior-B-1200.jpg" srcset="img/SIGNES_03-Interior-B-640.jpg 640w, img/SIGNES_03-Interior-B-1200.jpg 1200w, img/SIGNES_03-Interior-B-1920.jpg 1920w, img/SIGNES_03-Interior-B-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 65vw" alt="Hivernacle interior architectural visualization" class="plate-img" width="1200" height="900" loading="lazy" fetchpriority="low" decoding="async">
+              <img src="img/SIGNES_03-Interior-B-1200.jpg" srcset="img/SIGNES_03-Interior-B-640.jpg 640w, img/SIGNES_03-Interior-B-1200.jpg 1200w, img/SIGNES_03-Interior-B-1920.jpg 1920w, img/SIGNES_03-Interior-B-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 65vw" alt="Hivernacle — Interior architectural visualization by SIGNES.STUDIO (Signes Studio) for Arqtistic" class="plate-img" width="1200" height="900" fetchpriority="low" decoding="async">
             </picture>
           </div>
           <figcaption class="faldon-caption">
@@ -248,7 +379,7 @@
           <div class="plate-frame baryta-deboss" style="--ratio: 0.8;">
             <picture>
               <source type="image/webp" srcset="img/SIGNES_01-Exterior-St-Vicent-640.webp 640w, img/SIGNES_01-Exterior-St-Vicent-1200.webp 1200w, img/SIGNES_01-Exterior-St-Vicent-1920.webp 1920w, img/SIGNES_01-Exterior-St-Vicent-2560.webp 2560w" sizes="(max-width: 819px) 82vw, 45vw">
-              <img src="img/SIGNES_01-Exterior-St-Vicent-1200.jpg" srcset="img/SIGNES_01-Exterior-St-Vicent-640.jpg 640w, img/SIGNES_01-Exterior-St-Vicent-1200.jpg 1200w, img/SIGNES_01-Exterior-St-Vicent-1920.jpg 1920w, img/SIGNES_01-Exterior-St-Vicent-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 45vw" alt="Reforma St Vicent exterior architectural visualization" class="plate-img" width="1200" height="1500" loading="lazy" fetchpriority="low" decoding="async">
+              <img src="img/SIGNES_01-Exterior-St-Vicent-1200.jpg" srcset="img/SIGNES_01-Exterior-St-Vicent-640.jpg 640w, img/SIGNES_01-Exterior-St-Vicent-1200.jpg 1200w, img/SIGNES_01-Exterior-St-Vicent-1920.jpg 1920w, img/SIGNES_01-Exterior-St-Vicent-2560.jpg 2560w" sizes="(max-width: 819px) 82vw, 45vw" alt="Reforma St Vicent — Exterior architectural visualization by SIGNES.STUDIO (Signes Studio) for tresmes" class="plate-img" width="1200" height="1500" fetchpriority="low" decoding="async">
             </picture>
           </div>
           <figcaption class="faldon-caption">

@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://signes.studio/</loc>
-    <lastmod>2026-06-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES_01-Garden-Villa-1200.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES_CEIP-Riu-Xuquer_01-Oblicua-1200.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES_01-Exterior-1200.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES_03-Interior-B-1200.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES_01-Exterior-St-Vicent-1200.jpg</image:loc>
+    </image:image>
   </url>
-  </urlset>
+</urlset>
