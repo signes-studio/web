@@ -1098,11 +1098,10 @@
       dataStructure = { rev1: [], rev2: [], rev3: [], signes: [] };
 
       data.imagenes.forEach(fileName => {
-        const lowerName = fileName.toLowerCase();
-        if (lowerName.startsWith('rev1_')) dataStructure.rev1.push(fileName);
-        else if (lowerName.startsWith('rev2_')) dataStructure.rev2.push(fileName);
-        else if (lowerName.startsWith('rev3_')) dataStructure.rev3.push(fileName);
-        else if (lowerName.startsWith('signes_')) dataStructure.signes.push(fileName);
+        if (/^rev1[-_\s]/i.test(fileName)) dataStructure.rev1.push(fileName);
+        else if (/^rev2[-_\s]/i.test(fileName)) dataStructure.rev2.push(fileName);
+        else if (/^rev3[-_\s]/i.test(fileName)) dataStructure.rev3.push(fileName);
+        else if (/^signes[-_\s]/i.test(fileName)) dataStructure.signes.push(fileName);
       });
 
       let hasContent = false;
@@ -1123,10 +1122,11 @@
         contentHtml += `<section class="fase-section" id="section-${faseKey}"><div class="grid">`;
 
         group.forEach(img => {
-          const imgUrl = `${BUCKET_URL}/${projectId}/${img}?v=${manifestVersion}`;
+          const encodedImg = encodeURIComponent(img);
+          const imgUrl = `${BUCKET_URL}/${projectId}/${encodedImg}?v=${manifestVersion}`;
           const cleanCaption = img
-            .replace(/^rev\d+_/i, '')
-            .replace(/^SIGNES_/i, '')
+            .replace(/^rev\d+[-_\s]+/i, '')
+            .replace(/^signes[-_\s]+/i, '')
             .replace(/\.[^/.]+$/, '')
             .replace(/^[0-9]+[-_]/, '')
             .replace(/[-_]/g, ' ');
@@ -1134,12 +1134,12 @@
           globalActiveImages.push({ url: imgUrl, caption: cleanCaption, filename: img });
           const currentGlobalIndex = globalActiveImages.length - 1;
 
-          const thumbnailUrl = `${BUCKET_URL}/cdn-cgi/image/width=720,quality=82,format=auto/${projectId}/${img}?v=${manifestVersion}`;
+          const thumbnailUrl = `${BUCKET_URL}/cdn-cgi/image/width=720,quality=82,format=auto/${projectId}/${encodedImg}?v=${manifestVersion}`;
 
           contentHtml += `
             <figure class="image-card" onclick="openLightbox(${currentGlobalIndex})">
               <div class="image-card-frame">
-                <img src="${thumbnailUrl}" alt="${escapeHtml(cleanCaption)}" loading="lazy" decoding="async">
+                <img src="${thumbnailUrl}" onerror="this.onerror=null;this.src='${imgUrl}'" alt="${escapeHtml(cleanCaption)}" loading="lazy" decoding="async">
               </div>
               <figcaption class="image-card-footer">
                 <span class="image-caption">${escapeHtml(cleanCaption)}</span>
@@ -1297,7 +1297,7 @@
       let completed = 0;
 
       const fetchOne = (fileName) => {
-        const imgUrl = `${BUCKET_URL}/${projectId}/${fileName}`;
+        const imgUrl = `${BUCKET_URL}/${projectId}/${encodeURIComponent(fileName)}`;
         const cleanUrl = `${imgUrl}?nocache=${new Date().getTime()}`;
         return fetch(cleanUrl, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
           .then(response => {
