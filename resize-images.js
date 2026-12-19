@@ -24,8 +24,8 @@ const files = fs.readdirSync(INPUT_DIR).filter(f => /\.(jpe?g|png)$/i.test(f));
   console.log(`🚀 Found ${files.length} images. Starting optimization...`);
 
   for (const file of files) {
-    // Reemplaza espacios por guiones por seguridad en servidores web
-    const name = path.parse(file).name.replace(/\s+/g, '-');
+    // Reemplaza espacios por guiones y elimina apóstrofos por seguridad en servidores web
+    const name = path.parse(file).name.replace(/['’]/g, '').replace(/\s+/g, '-');
     const inputPath = path.join(INPUT_DIR, file);
 
     for (const width of WIDTHS) {

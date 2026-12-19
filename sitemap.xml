@@ -3,9 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://signes.studio/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://signes.studio/img/SIGNES-Harolds-Cross-1200.jpg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://signes.studio/img/SIGNES_01-Garden-Villa-1200.jpg</image:loc>
     </image:image>
